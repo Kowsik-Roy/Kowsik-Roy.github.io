@@ -82,6 +82,8 @@ Passed locally:
 - The unchanged centralized light/dark normal-text and button palettes retain contrast ratios of at least 4.5:1 against their intended backgrounds.
 - The generated 640px portrait was visually inspected as an image asset.
 
+Post-publication verification: [Portfolio quality run 1](https://github.com/Kowsik-Roy/Kowsik-Roy.github.io/actions/runs/49017773572) completed successfully, and [the Pages deployment](https://github.com/Kowsik-Roy/Kowsik-Roy.github.io/actions/runs/49017771319) succeeded. The published homepage, CV, modified scripts/styles, sitemap/robots, sanitized JPEG, both WebP variants, and both WOFF2 files were downloaded and matched against the local source bytes. These are deployment/resource checks, not browser rendering tests.
+
 **Not verified:** actual desktop/tablet/mobile page rendering, horizontal overflow, native browser keyboard/focus behavior, print pagination, visual light/dark review, browser console/CSP enforcement, axe results, and Lighthouse/Core Web Vitals. The temporary DOM checks emulate browser APIs and cannot replace these tests. Actual rendering review remains a recommended follow-up.
 
 ## 8. Files created or modified
