@@ -5,7 +5,7 @@ window.PORTFOLIO = {
   scholar: 'https://scholar.google.com/citations?user=ffpkq6wAAAAJ&hl=en',
   linkedin: '',
   orcid: '',
-  portrait: '', // Example: 'assets/profile.jpg'
+  portrait: 'assets/kowsik-roy-photo.jpeg',
   cv: 'cv.html', // Replace with 'assets/kowsik-roy-cv.pdf' when available.
   siteUrl: '', // Your final public URL, e.g. https://USERNAME.github.io
 };
