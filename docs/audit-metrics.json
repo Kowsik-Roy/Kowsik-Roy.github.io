@@ -1,0 +1,31 @@
+{
+  "audit_date": "2026-12-13",
+  "baseline_commit": "822d6b3036beaa1ec03ce3617e678a9a5c442e0d",
+  "method": "Measured file bytes; conservative uncompressed first-load model using a 640px WebP after optimization and a Chrome-UA Latin font response before optimization. Not a browser waterfall, Lighthouse score, or Core Web Vitals measurement.",
+  "before": {
+    "homepage_modeled_bytes": 328725,
+    "remote_font_css_bytes": 16943,
+    "latin_font_bytes": 170428,
+    "portrait_jpeg_bytes": 82375
+  },
+  "after": {
+    "pages_checked": 2,
+    "homepage_budget_bytes_640px_webp": 187342,
+    "budget_includes": [
+      "assets/fonts/inter-latin.woff2",
+      "assets/fonts/source-serif-4-latin.woff2",
+      "assets/kowsik-roy-640.webp",
+      "index.html",
+      "script.js",
+      "settings.js",
+      "shared.js",
+      "styles.css",
+      "theme.js"
+    ],
+    "errors": []
+  },
+  "lighthouse": null,
+  "LCP": null,
+  "INP": null,
+  "CLS": null
+}

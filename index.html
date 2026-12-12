@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bsm4NryYkPcVZGkVs99wQOrjP9qBR3kOBF9fYWhgW9M='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172b4d">
   <title>Kowsik Roy | Empirical Software Engineering Researcher</title>
@@ -14,16 +16,15 @@
   <meta property="og:image:alt" content="Portrait of Kowsik Roy">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kowsik-roy.github.io/">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=editorial-2">
-  <script type="application/ld+json" id="person-schema">{"@context":"https://schema.org","@type":"Person","name":"Kowsik Roy","url":"https://kowsik-roy.github.io/","image":"https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg","jobTitle":"Early-Career Researcher","email":"kowsik.roy@g.bracu.ac.bd","sameAs":["https://github.com/Kowsik-Roy","https://scholar.google.com/citations?user=ffpkq6wAAAAJ&hl=en"],"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"knowsAbout":["Empirical Software Engineering","Mining Software Repositories","Scientific Software","Software Maintenance and Evolution","AI for Software Engineering"]}</script>
-  <script src="theme.js?v=editorial-2"></script>
-  <script src="settings.js?v=editorial-2" defer></script>
-  <script src="shared.js?v=editorial-2" defer></script>
-  <script src="script.js?v=editorial-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=hardening-1">
+  <script type="application/ld+json" id="person-schema">{"@context":"https://schema.org","@type":"Person","name":"Kowsik Roy","url":"https://kowsik-roy.github.io/","image":"https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg","jobTitle":"Early-Career Researcher","sameAs":["https://github.com/Kowsik-Roy","https://scholar.google.com/citations?user=ffpkq6wAAAAJ&hl=en"],"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"knowsAbout":["Empirical Software Engineering","Mining Software Repositories","Scientific Software","Software Maintenance and Evolution","AI for Software Engineering"]}</script>
+  <script src="theme.js?v=hardening-1"></script>
+  <script src="settings.js?v=hardening-1" defer></script>
+  <script src="shared.js?v=hardening-1" defer></script>
+  <script src="script.js?v=hardening-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,7 +57,7 @@
       </div>
       <div class="hero-visual" data-reveal="portrait">
         <div class="portrait-frame" data-portrait>
-          <img src="assets/kowsik-roy-photo.jpeg" width="1024" height="1280" alt="Portrait of Kowsik Roy" fetchpriority="high" decoding="async">
+          <picture><source type="image/webp" srcset="assets/kowsik-roy-320.webp 320w, assets/kowsik-roy-640.webp 640w" sizes="(max-width: 600px) 132px, (max-width: 860px) 190px, (max-width: 960px) 218px, 242px"><img src="assets/kowsik-roy-photo.jpeg" width="1024" height="1280" alt="Portrait of Kowsik Roy" fetchpriority="high" decoding="async"></picture>
         </div>
       </div>
     </section>
@@ -136,7 +137,7 @@
       <div class="section-heading"><h2 id="about-title">About Me</h2></div>
       <div class="about-grid">
         <div class="about-copy"><p>I am interested in how evidence from software repositories and developer communities can inform the maintenance of scientific software. My research brings together qualitative analysis, statistical methods, and questions about how software is used in computational research.</p><p>I aim to develop evidence-driven approaches and intelligent tools that help researchers understand maintenance challenges and improve the reliability and sustainability of scientific software systems.</p><a class="inline-link" href="cv.html" data-cv>View academic CV</a></div>
-        <div class="about-sidebar"><div class="education"><h3>Education</h3><p><strong>BRAC University</strong><br>B.Sc. in Computer Science and Engineering</p><p class="muted">2022–2026 · Bangladesh</p></div><div class="honors"><h3>Honors</h3><p><strong>Dean’s List</strong><br>Recognized on three occasions during undergraduate studies.</p></div></div>
+        <div class="about-sidebar"><div class="education"><h3>Education</h3><p><strong>BRAC University</strong><br>B.Sc. in Computer Science and Engineering</p><p class="muted">2022–2026 · Bangladesh</p></div><div class="honors"><h3>Honors</h3><p><strong>Dean’s List</strong><br>Recognized on multiple occasions during undergraduate studies.</p></div></div>
       </div>
       <div class="skills"><h3>Skills &amp; Methods</h3><dl class="skill-groups"><div><dt>Research methodologies</dt><dd>Repository mining, qualitative analysis, statistical analysis</dd></div><div><dt>Programming</dt><dd>Python, PHP, JavaScript</dd></div><div><dt>AI &amp; machine learning</dt><dd>Machine learning, deep learning, multimodal sensing</dd></div><div><dt>Development tools</dt><dd>Git, Docker, Laravel</dd></div></dl></div>
     </div></section>

@@ -34,28 +34,39 @@
   document.addEventListener('click', event => { if (!header.contains(event.target)) setMenu(false); });
   mobile.addEventListener('change', () => setMenu(false));
 
-  // Scroll-spy chooses the last section above the reading line, including
-  // gaps and upward scrolling, without moving focus or modifying the URL.
+  // A one-pixel observer band tracks the reading position without a continuous
+  // scroll listener. Resize rebuilds the band to match the sticky header.
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let spy;
+  const readingLine = () => Math.round(header.getBoundingClientRect().height + 80);
   const updateActive = () => {
-    const readingLine = header.getBoundingClientRect().height + 100;
+    const line = readingLine();
     let active;
-    sections.forEach(section => { if (section.getBoundingClientRect().top <= readingLine) active = section.id; });
+    sections.forEach(section => { if (section.getBoundingClientRect().top <= line + 1) active = section.id; });
     navLinks.forEach(a => {
-      if (a.getAttribute('href') === `#${active}`) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+      const selected = a.getAttribute('href') === `#${active}`;
+      if (selected && a.getAttribute('aria-current') !== 'location') a.setAttribute('aria-current', 'location');
+      else if (!selected) a.removeAttribute('aria-current');
     });
   };
-  let scheduled = false;
-  const scheduleSpy = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => { updateActive(); scheduled = false; });
+  const observeSections = () => {
+    spy?.disconnect();
+    if ('IntersectionObserver' in window) {
+      const line = readingLine();
+      spy = new IntersectionObserver(updateActive, {rootMargin: `-${line}px 0px -${Math.max(0, window.innerHeight - line - 1)}px 0px`, threshold: 0});
+      sections.forEach(section => spy.observe(section));
+    }
+    updateActive();
   };
-  window.addEventListener('scroll', scheduleSpy, {passive: true});
-  window.addEventListener('resize', scheduleSpy, {passive: true});
-  updateActive();
+  let resizeFrame = false;
+  window.addEventListener('resize', () => {
+    if (resizeFrame) return;
+    resizeFrame = true;
+    requestAnimationFrame(() => { observeSections(); resizeFrame = false; });
+  }, {passive: true});
+  window.addEventListener('hashchange', updateActive);
+  observeSections();
 
   // No CSS hides content before reveal. Missing JS/observer support leaves it visible.
   if ('IntersectionObserver' in window && Element.prototype.animate && !reducedMotion.matches) {
@@ -86,20 +97,14 @@
   if (portrait && currentPortrait && currentPortrait.src !== portrait) {
     const replacement = new Image(1024, 1280);
     replacement.alt = currentPortrait.alt;
-    replacement.addEventListener('load', () => currentPortrait.replaceWith(replacement), {once: true});
+    replacement.addEventListener('load', () => (currentPortrait.closest('picture') || currentPortrait).replaceWith(replacement), {once: true});
     replacement.src = portrait;
   }
-  const schemaNode = document.querySelector('#person-schema');
-  if (schemaNode) {
-    const schema = JSON.parse(schemaNode.textContent);
-    schema.sameAs = ['github', 'scholar', 'linkedin', 'orcid'].map(key => safeUrl(config[key])).filter(Boolean);
-    schemaNode.textContent = JSON.stringify(schema);
-  }
-
   // Optional genuine figures/screenshots and resource links are supplied in settings.js.
   [['publications', 'publication'], ['projects', 'project']].forEach(([collection, kind]) => {
+    const articles = new Map([...document.querySelectorAll(`[data-${kind}]`)].map(article => [article.dataset[kind], article]));
     Object.entries(config[collection] || {}).forEach(([key, record]) => {
-      const article = document.querySelector(`[data-${kind}="${key}"]`);
+      const article = articles.get(key);
       if (!article) return;
       if (safeUrl(record.image, true) && record.imageAlt) {
         const figure = document.createElement('figure');

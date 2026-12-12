@@ -1,0 +1,45 @@
+# Local state and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Credentials and local configuration (public settings.js is intentionally tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+secrets*.json
+.npmrc
+.aws/
+.codex/
+.openai/
+
+# Private research material and exports; review every addition before staging
+private/
+confidential/
+drafts/
+backups/
+*.zip
+*.tar
+*.tar.gz
