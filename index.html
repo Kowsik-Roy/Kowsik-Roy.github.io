@@ -9,145 +9,99 @@
   <meta property="og:title" content="Kowsik Roy | Research Portfolio">
   <meta property="og:description" content="Studying the people, practices, and maintenance of scientific software. Research, publications, projects, and academic background.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kowsik-roy.github.io/">
-  <meta property="og:image" content="https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg">
-  <meta property="og:image:alt" content="Portrait of Kowsik Roy">
   <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://kowsik-roy.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=editorial-2">
-  <script type="application/ld+json" id="person-schema">{"@context":"https://schema.org","@type":"Person","name":"Kowsik Roy","url":"https://kowsik-roy.github.io/","image":"https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg","jobTitle":"Early-Career Researcher","email":"kowsik.roy@g.bracu.ac.bd","sameAs":["https://github.com/Kowsik-Roy","https://scholar.google.com/citations?user=ffpkq6wAAAAJ&hl=en"],"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"knowsAbout":["Empirical Software Engineering","Mining Software Repositories","Scientific Software","Software Maintenance and Evolution","AI for Software Engineering"]}</script>
-  <script src="theme.js?v=editorial-2"></script>
-  <script src="settings.js?v=editorial-2" defer></script>
-  <script src="shared.js?v=editorial-2" defer></script>
-  <script src="script.js?v=editorial-2" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Lora:wght@400;450;500;550;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json" id="person-schema">{"@context":"https://schema.org","@type":"Person","name":"Kowsik Roy","jobTitle":"Early-Career Researcher","alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"knowsAbout":["Empirical Software Engineering","Mining Software Repositories","Scientific Software","Software Maintenance and Evolution","AI for Software Engineering"]}</script>
+  <script src="settings.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#home" aria-label="Kowsik Roy, home">Kowsik Roy</a>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation"><div class="nav-links">
-        <a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a><a href="cv.html" data-cv>CV</a>
-      </div></nav>
-      <div class="header-actions">
-        <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13A8.8 8.8 0 0 1 11 3.2a9 9 0 1 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
-        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" hidden><span></span><span></span></button>
-      </div>
+      <a class="brand" href="#home" aria-label="Kowsik Roy, home">Kowsik Roy<span>.</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#about">About</a>
+        <a class="nav-cv" href="cv.html" data-cv>CV <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 2.5h6l3 3v12H5V2.5h1Zm6 0v4h3M8 10h4m-4 3h4"/></svg></a>
+        <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13A8.8 8.8 0 0 1 11 3.2a9 9 0 1 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      </nav>
     </div>
   </header>
   <main id="main">
     <section class="hero container" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy" data-reveal="hero">
-        <h1 id="hero-title">Kowsik Roy</h1>
+      <div class="hero-copy">
+        <p class="eyebrow">EMPIRICAL SOFTWARE ENGINEERING · SCIENTIFIC SOFTWARE</p>
+        <h1 id="hero-title">Kowsik Roy<span>.</span></h1>
         <p class="hero-role">Early-Career Researcher</p>
-        <p class="hero-education">B.Sc. in Computer Science and Engineering<br>BRAC University, Bangladesh</p>
-        <p class="hero-description">I study how scientific software systems are developed, maintained, and evolved through empirical software engineering and repository mining.</p>
-        <p class="hero-description">My current work examines maintenance practices, community support, and issue resolution in scientific workflow ecosystems.</p>
-        <div class="hero-actions"><a class="button primary" href="cv.html" data-cv>Curriculum Vitae</a><a class="button secondary" href="#research">Research</a></div>
-        <div class="profile-links" data-profile-links aria-label="Professional profiles">
-          <a href="mailto:kowsik.roy@g.bracu.ac.bd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
-          <a href="https://scholar.google.com/citations?user=ffpkq6wAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v5c4 3 8 3 12 0v-5M22 9v8"/></svg>Google Scholar</a>
-          <a href="https://github.com/Kowsik-Roy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-3.4a3 3 0 0 0-.8-2.3c3-.3 5.8-1.4 5.8-6.3A5 5 0 0 0 18.7 6a5 5 0 0 0-.1-4S17.5 1.7 15 3.4a13 13 0 0 0-6 0C6.5 1.7 5.4 2 5.4 2a5 5 0 0 0-.1 4A5 5 0 0 0 4 9.4c0 4.9 3 6 5.8 6.3A3 3 0 0 0 9 18v4"/></svg>GitHub</a>
-        </div>
+        <p class="hero-intro">Understanding how scientific software is <em>built, maintained, and evolved.</em></p>
+        <p class="hero-description">I study software development practices and maintenance challenges through empirical software engineering and repository mining.</p>
+        <div class="hero-actions"><a class="button primary" href="#publications">Explore my research</a><a class="button secondary" href="cv.html" data-cv>View academic CV</a></div>
+        <div class="profile-links" data-profile-links hidden aria-label="Professional profiles"></div>
+        <p class="hero-location"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8c0 4.2-6 9-6 9S4 12.2 4 8a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2"/></svg>Bangladesh <span>·</span> B.Sc. in CSE, BRAC University</p>
       </div>
-      <div class="hero-visual" data-reveal="portrait">
+      <div class="hero-visual">
         <div class="portrait-frame" data-portrait>
-          <img src="assets/kowsik-roy-photo.jpeg" width="1024" height="1280" alt="Portrait of Kowsik Roy" fetchpriority="high" decoding="async">
+          <div class="portrait-grid" aria-hidden="true"></div>
+          <div class="portrait-initials" aria-label="Kowsik Roy initials">kr<span>.</span></div>
+          <span class="portrait-caption">CURIOSITY. EVIDENCE. IMPACT.</span>
+          <svg class="orbit" viewBox="0 0 340 340" aria-hidden="true"><ellipse cx="170" cy="170" rx="151" ry="99" transform="rotate(-30 170 170)"/><ellipse cx="170" cy="170" rx="151" ry="99" transform="rotate(30 170 170)"/><circle cx="288" cy="103" r="5"/><circle cx="69" cy="263" r="4"/></svg>
         </div>
+        <div class="visual-note"><span class="small-rule"></span><span>Research at the intersection of<br><strong>software, science, and community.</strong></span></div>
       </div>
     </section>
 
-    <section class="news-section container" id="news" aria-labelledby="news-title">
-      <h2 id="news-title">News</h2>
-      <ol class="news-list" id="news-list">
-        <li><time datetime="2026-12">Dec 2026</time><p>Graduated from BRAC University with a B.Sc. in Computer Science and Engineering.</p></li>
-        <li><time datetime="2026-09">Sep 2026</time><p>Our <a href="https://arxiv.org/abs/2609.25587" target="_blank" rel="noopener noreferrer">Galaxy maintenance and support study</a> is available as a preprint.</p></li>
-        <li><time datetime="2026-07">Jul 2026</time><p>Our <a href="https://arxiv.org/abs/2607.10839" target="_blank" rel="noopener noreferrer">nf-core maintenance and support study</a> is available as a preprint.</p></li>
-      </ol>
-      <details class="news-archive"><summary>Earlier updates</summary><div class="details-content"><ol class="news-list">
-        <li><time datetime="2024-11">Nov 2024</time><p>Began collaborative research with researchers at the University of Saskatchewan.</p></li>
-      </ol></div></details>
+    <section class="news-strip container" aria-labelledby="news-title">
+      <h2 id="news-title">Latest updates</h2><div class="news-item"><time datetime="2026-12">DEC 2026</time><p>Graduated from BRAC University with a B.Sc. in Computer Science and Engineering.</p></div>
     </section>
 
     <section class="section container" id="research" aria-labelledby="research-title">
-      <div class="section-heading"><h2 id="research-title">Research Interests</h2></div>
-      <div class="research-list">
-        <article class="research-item" data-reveal="research"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V15m10 10V7m10 18V11M3 27h26"/><circle cx="6" cy="11" r="2"/><circle cx="16" cy="3" r="2"/><circle cx="26" cy="7" r="2"/></svg><h3>Empirical Software Engineering and Mining Software Repositories</h3><p>Understanding development practices, maintenance challenges, and developer behavior through qualitative and quantitative repository analysis.</p><div class="tags"><span>Repository mining</span><span>Empirical studies</span><span>Statistical modeling</span></div></article>
-        <article class="research-item" data-reveal="research"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="2"/><rect x="21" y="3" width="8" height="8" rx="2"/><rect x="21" y="21" width="8" height="8" rx="2"/><path d="M11 16h5V7h5m-5 9v9h5"/></svg><h3>Scientific Software and Workflow Systems</h3><p>Investigating reliability, community support, and maintenance in workflow ecosystems used for computational research across scientific domains.</p><div class="tags"><span>Galaxy</span><span>nf-core</span><span>Nextflow</span><span>Snakemake</span></div></article>
-        <article class="research-item" data-reveal="research"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6v14a6 6 0 0 0 6 6h10M8 12h10a6 6 0 0 0 6-6"/><circle cx="8" cy="5" r="3"/><circle cx="24" cy="5" r="3"/><circle cx="25" cy="26" r="3"/></svg><h3>Software Maintenance and Evolution</h3><p>Exploring software failures, fault attribution, issue triaging, and resolution dynamics to understand long-term maintainability.</p><div class="tags"><span>Issue resolution</span><span>Failure analysis</span><span>Software quality</span></div></article>
-        <article class="research-item" data-reveal="research"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="4"/><path d="M12 2v6m8-6v6m-8 16v6m8-6v6M2 12h6m-6 8h6m16-8h6m-6 8h6"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><h3>AI for Software Engineering</h3><p>Exploring machine learning, large language models, and AI agents to support software development, maintenance, and decision-making.</p><div class="tags"><span>LLMs</span><span>Agentic AI</span><span>Predictive modeling</span></div></article>
+      <div class="section-heading"><div><p class="eyebrow">RESEARCH DIRECTIONS</p><h2 id="research-title">Better software.<br>Stronger science.</h2></div><p class="section-lead">My research explores the practices, people, and tools that make scientific software reliable and sustainable.</p></div>
+      <div class="research-grid">
+        <article class="research-card"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V15m10 10V7m10 18V11M3 27h26"/><circle cx="6" cy="11" r="2"/><circle cx="16" cy="3" r="2"/><circle cx="26" cy="7" r="2"/></svg><h3>Empirical Software Engineering &amp; Repository Mining</h3><p>Understanding development practices, maintenance challenges, and developer behavior through qualitative and quantitative repository analysis.</p><div class="tags"><span>Repository mining</span><span>Empirical studies</span><span>Statistical modeling</span></div></article>
+        <article class="research-card"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="2"/><rect x="21" y="3" width="8" height="8" rx="2"/><rect x="21" y="21" width="8" height="8" rx="2"/><path d="M11 16h5V7h5m-5 9v9h5"/></svg><h3>Scientific Software &amp; Workflow Systems</h3><p>Investigating reliability, community support, and maintenance in the workflow ecosystems that support computational research.</p><div class="tags"><span>Galaxy</span><span>nf-core</span><span>Nextflow</span><span>Snakemake</span></div></article>
+        <article class="research-card"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6v14a6 6 0 0 0 6 6h10M8 12h10a6 6 0 0 0 6-6"/><circle cx="8" cy="5" r="3"/><circle cx="24" cy="5" r="3"/><circle cx="25" cy="26" r="3"/></svg><h3>Software Maintenance &amp; Evolution</h3><p>Exploring software failures, fault attribution, issue triaging, and resolution dynamics to understand long-term maintainability.</p><div class="tags"><span>Issue resolution</span><span>Failure analysis</span><span>Software quality</span></div></article>
+        <article class="research-card"><svg class="topic-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="4"/><path d="M12 2v6m8-6v6m-8 16v6m8-6v6M2 12h6m-6 8h6m16-8h6m-6 8h6"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg><h3>AI for Software Engineering</h3><p>Exploring machine learning, large language models, and AI agents to support software development, maintenance, and decision-making.</p><div class="tags"><span>LLMs</span><span>Agentic AI</span><span>Predictive modeling</span></div></article>
       </div>
-      <article class="research-item research-visualization" data-reveal="research"><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="m7.5 8.5 3 7m6-7-3 7M9 6h6"/></svg><h3>Software Visualization and Analytics</h3><p>Using visual and interactive approaches to understand software structures, dependencies, evolution, and maintenance patterns.</p><div class="tags"><span>Visual analytics</span><span>Software comprehension</span></div></article>
+      <div class="research-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="m7.5 8.5 3 7m6-7-3 7M9 6h6"/></svg><p>Also interested in <strong>software visualization &amp; analytics</strong>: making software structures, dependencies, and evolution easier to understand through visual and interactive approaches.</p></div>
     </section>
 
     <section class="publications-section" id="publications" aria-labelledby="publications-title"><div class="container section">
-      <div class="section-heading"><h2 id="publications-title">Publications &amp; Preprints</h2></div>
+      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2 id="publications-title">Publications &amp; preprints</h2></div><p class="section-lead">Empirical perspectives on maintenance and support in scientific workflow ecosystems.</p></div>
       <p class="publication-status">The works below are publicly available preprints.</p>
-      <h3 class="publication-year">2026</h3>
-      <article class="publication" data-reveal="publication" data-publication="galaxy"><div class="publication-meta"><span class="badge">Preprint</span><span>Scientific workflows</span></div><h3><a href="https://arxiv.org/abs/2609.25587" target="_blank" rel="noopener noreferrer">Understanding Maintenance and Support in a Community-Driven Scientific Workflow Ecosystem: A Cross-Space Study of Galaxy</a></h3><p class="authors">Khairul Alam, <strong>Kowsik Roy</strong>, Md. Shamimur Rahman, Banani Roy</p><p class="publication-description">An empirical study of maintenance and community support across Galaxy’s development and discussion spaces.</p><div class="publication-actions"><a href="https://arxiv.org/abs/2609.25587" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2609.25587" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.48550/arXiv.2609.25587" target="_blank" rel="noopener noreferrer">DOI</a><a href="assets/galaxy.bib" download>BibTeX</a><button class="text-button" data-citation="galaxy" hidden>Copy citation</button></div>
-        <details class="abstract"><summary>Abstract summary</summary><div class="details-content"><p>This study examines maintenance and support across Galaxy’s GitHub repositories and community forum. It analyzes issues, pull requests, and discussions to characterize maintenance concerns and their relationships with resolution outcomes and time. The analysis treats maintenance as a process distributed across development and user-support spaces, identifying opportunities for better diagnostic reporting, triage, traceability, and reuse of support knowledge.</p><p><a href="https://arxiv.org/abs/2609.25587" target="_blank" rel="noopener noreferrer">Full abstract on arXiv</a></p></div></details>
-      </article>
-      <article class="publication" data-reveal="publication" data-publication="nfcore"><div class="publication-meta"><span class="badge">Preprint</span><span>Scientific pipelines</span></div><h3><a href="https://arxiv.org/abs/2607.10839" target="_blank" rel="noopener noreferrer">Maintenance and Support in Community-Driven Scientific Pipeline Ecosystems: A Cross-Platform Empirical Study of nf-core</a></h3><p class="authors">Khairul Alam, <strong>Kowsik Roy</strong>, Md. Shamimur Rahman, Banani Roy</p><p class="publication-description">Investigating maintenance practices and user support across the platforms of a community-driven pipeline ecosystem.</p><div class="publication-actions"><a href="https://arxiv.org/abs/2607.10839" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2607.10839" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://doi.org/10.48550/arXiv.2607.10839" target="_blank" rel="noopener noreferrer">DOI</a><a href="assets/nfcore.bib" download>BibTeX</a><button class="text-button" data-citation="nfcore" hidden>Copy citation</button></div>
-        <details class="abstract"><summary>Abstract summary</summary><div class="details-content"><p>This study investigates maintenance and support across nf-core’s GitHub issues, pull requests, and Seqera Community Forum discussions. It examines how concerns differ between platforms, which factors are associated with resolution, and how maintenance knowledge moves between repository and support spaces. The findings emphasize diagnostic evidence and coordination, alongside limited explicit links between forum discussions and repository artifacts.</p><p><a href="https://arxiv.org/abs/2607.10839" target="_blank" rel="noopener noreferrer">Full abstract on arXiv</a></p></div></details>
-      </article>
+      <article class="publication"><div class="publication-meta"><span class="badge">PREPRINT</span><span>2026</span><span>Scientific workflows</span></div><h3><a href="https://arxiv.org/abs/2609.25587" target="_blank" rel="noopener noreferrer">Understanding Maintenance and Support in a Community-Driven Scientific Workflow Ecosystem: A Cross-Space Study of Galaxy</a></h3><p class="authors">Khairul Alam, <strong>Kowsik Roy</strong>, Md. Shamimur Rahman, Banani Roy</p><p class="publication-description">An empirical study of maintenance and community support across Galaxy’s development and discussion spaces.</p><div class="publication-actions"><a href="https://arxiv.org/abs/2609.25587" target="_blank" rel="noopener noreferrer">Read on arXiv</a><a href="https://arxiv.org/pdf/2609.25587" target="_blank" rel="noopener noreferrer">PDF</a><button class="text-button" data-citation="galaxy">Cite</button></div></article>
+      <article class="publication"><div class="publication-meta"><span class="badge">PREPRINT</span><span>2026</span><span>Scientific pipelines</span></div><h3><a href="https://arxiv.org/abs/2607.10839" target="_blank" rel="noopener noreferrer">Maintenance and Support in Community-Driven Scientific Pipeline Ecosystems: A Cross-Platform Empirical Study of nf-core</a></h3><p class="authors">Khairul Alam, <strong>Kowsik Roy</strong>, Md. Shamimur Rahman, Banani Roy</p><p class="publication-description">Investigating maintenance practices and user support across the platforms of a community-driven pipeline ecosystem.</p><div class="publication-actions"><a href="https://arxiv.org/abs/2607.10839" target="_blank" rel="noopener noreferrer">Read on arXiv</a><a href="https://arxiv.org/pdf/2607.10839" target="_blank" rel="noopener noreferrer">PDF</a><button class="text-button" data-citation="nfcore">Cite</button></div></article>
     </div></section>
 
     <section class="section container" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading"><h2 id="experience-title">Research Experience</h2></div>
+      <div class="section-heading"><div><p class="eyebrow">THE RESEARCH JOURNEY</p><h2 id="experience-title">Experience &amp; collaboration</h2></div></div>
       <div class="timeline">
-        <article class="timeline-item" data-reveal="experience"><div class="timeline-date">Nov 2024–Present</div><div class="timeline-content"><h3>Collaborative Research</h3><p class="institution">With researchers at the University of Saskatchewan, Canada</p><p>Collaborating with Khairul Alam, Md. Shamimur Rahman, and Dr. Banani Roy on empirical software engineering, scientific workflow ecosystems, and repository mining.</p><ul><li>Empirical studies of Galaxy and nf-core ecosystems</li><li>Cross-ecosystem maintenance analysis, research design, and manuscript preparation</li><li>Qualitative and statistical analysis</li></ul></div></article>
-        <article class="timeline-item" data-reveal="experience"><div class="timeline-date">2025–2026</div><div class="timeline-content"><h3>Undergraduate Thesis Research</h3><p class="institution">BRAC University · Supervisor: Dr. Md. Golam Rabiul Alam</p><p><strong>SleepyEye:</strong> a multimodal deep learning framework for non-contact sleep quality prediction using Wi-Fi CSI, smartphone, and environmental sensors.</p><div class="tags"><span>Wireless sensing</span><span>Signal processing</span><span>Deep learning</span></div></div></article>
-        <article class="timeline-item" data-reveal="experience"><div class="timeline-date">Collaborative research</div><div class="timeline-content"><h3>Research Artifact Reusability</h3><p class="institution">With researchers from KUET and the University of Saskatchewan</p><p>Exploring research artifact reusability and community-reported challenges in software engineering.</p></div></article>
+        <article class="timeline-item"><div class="timeline-date">NOV 2024 — PRESENT</div><div class="timeline-content"><h3>Collaborative Research</h3><p class="institution">With researchers at the University of Saskatchewan, Canada</p><p>Collaborating with Khairul Alam, Md. Shamimur Rahman, and Dr. Banani Roy on empirical software engineering, scientific workflow ecosystems, and repository mining.</p><ul><li>Empirical studies of Galaxy and nf-core ecosystems</li><li>Cross-ecosystem maintenance analysis, research design, and manuscript preparation</li><li>Qualitative and statistical analysis</li></ul></div></article>
+        <article class="timeline-item"><div class="timeline-date">2025 — 2026</div><div class="timeline-content"><h3>Undergraduate Thesis Research</h3><p class="institution">BRAC University · Supervisor: Dr. Md. Golam Rabiul Alam</p><p><strong>SleepyEye:</strong> a multimodal deep learning framework for non-contact sleep quality prediction using Wi-Fi CSI, smartphone, and environmental sensors.</p><div class="tags"><span>Wireless sensing</span><span>Signal processing</span><span>Deep learning</span></div></div></article>
+        <article class="timeline-item"><div class="timeline-date">COLLABORATIVE WORK</div><div class="timeline-content"><h3>Research Artifact Reusability</h3><p class="institution">With researchers from KUET and the University of Saskatchewan</p><p>Exploring research artifact reusability and community-reported challenges in software engineering.</p></div></article>
       </div>
     </section>
 
     <section class="section container projects-section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title">Selected Projects</h2></div>
-      <div class="project-list">
-        <article class="project" data-reveal="project" data-project="sleepyeye">
-          <div class="project-heading"><h3>SleepyEye</h3><span class="project-category">Undergraduate thesis · 2025–2026</span></div>
-          <p>Non-contact sleep quality prediction using multimodal deep learning with Wi-Fi CSI, smartphone, and environmental sensor data.</p>
-          <p class="technologies">Deep learning · Wireless sensing · Signal processing · Sensor fusion</p>
-          <details><summary>Research and technical details</summary><div class="details-content">
-            <p>Thesis work spans multimodal sensor data collection and processing, signal analysis, and hardware–software integration. Supervised by Dr. Md. Golam Rabiul Alam at BRAC University.</p>
-            <figure class="system-diagram"><div class="diagram-flow"><div class="diagram-inputs"><span>Wi-Fi CSI</span><span>Smartphone sensors</span><span>Environmental sensors</span></div><span class="diagram-connection" aria-hidden="true"></span><div class="diagram-stage">Multimodal<br>deep learning</div><span class="diagram-connection" aria-hidden="true"></span><div class="diagram-stage">Sleep quality<br>prediction</div></div><figcaption>Thesis overview: sensing inputs and prediction task. Conceptual schematic.</figcaption></figure>
-          </div></details>
-        </article>
-        <article class="project" data-reveal="project" data-project="mental">
-          <div class="project-heading"><h3>Mental Wellbeing</h3><a class="project-source" href="https://github.com/Kowsik-Roy/Mental-Wellbeing" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
-          <p>A wellbeing web application combining daily journaling, habit tracking, morning and evening mood logs, and meditation resources.</p>
-          <p class="technologies">PHP · Laravel · Blade · JavaScript · Docker</p>
-          <details><summary>Application features</summary><div class="details-content"><ul><li>Journal entries and history, habit progress logs, and daily mood tracking.</li><li>AI chat and generated wellness guidance, with Google Calendar integration for habits.</li><li>User authentication, email verification, profile management, and notification subscriptions.</li></ul><p class="source-note">Features described from the public application routes and source code.</p></div></details>
-        </article>
-        <article class="project" data-reveal="project" data-project="banking">
-          <div class="project-heading"><h3>Banking System</h3><a class="project-source" href="https://github.com/Kowsik-Roy/Banking_system" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
-          <p>A Laravel banking application with peer-to-peer transfers, balance and transaction history views, and administrative deposit and withdrawal operations.</p>
-          <p class="technologies">PHP · Laravel · Blade · Tailwind CSS · SQL</p>
-          <details><summary>Application features</summary><div class="details-content"><ul><li>Registration, login, email verification, and PIN-based transaction authorization.</li><li>Money transfers, transaction history, and downloadable transaction records.</li><li>Administrative user and transaction views, plus user–administrator support conversations.</li></ul><p class="source-note">Features described from the public repository documentation and application routes.</p></div></details>
-        </article>
+      <div class="section-heading"><div><p class="eyebrow">RESEARCH INTO PRACTICE</p><h2 id="projects-title">Selected projects</h2></div><p class="section-lead">From multimodal sensing to applied software systems.</p></div>
+      <div class="project-grid">
+        <article class="project featured-project"><div class="project-art" aria-hidden="true"><svg viewBox="0 0 420 130"><path class="signal-back" d="M0 66H420M0 32H420M0 100H420"/><path class="signal" d="M0 66h26l6-10 8 22 8-42 9 67 9-83 10 71 9-39 8 14h27l7-9 8 19 9-36 8 51 9-68 10 57 8-24 8 10h30l8-14 8 29 9-54 8 69 9-91 10 81 8-45 9 25h27l7-8 9 16 8-32 10 45 9-56 8 43 8-17 10 9h30"/></svg><span>SleepyEye</span></div><div class="project-body"><p class="eyebrow">UNDERGRADUATE THESIS · 2025–2026</p><h3>SleepyEye</h3><p>Non-contact sleep quality prediction through multimodal deep learning, bringing together Wi-Fi CSI, smartphone, and environmental sensor data.</p><div class="tags"><span>Deep learning</span><span>Wi-Fi CSI</span><span>Sensor fusion</span></div><details><summary>Project details</summary><p>A research project spanning multimodal data collection and processing, wireless sensing, signal processing, and hardware–software integration. Supervised by Dr. Md. Golam Rabiul Alam at BRAC University.</p></details></div></article>
+        <div class="other-projects"><article class="project compact-project"><span class="project-category">APPLICATION PROJECT</span><h3>Mental Wellbeing</h3><p>A software project in the mental wellbeing domain.</p></article><article class="project compact-project"><span class="project-category">SOFTWARE SYSTEM</span><h3>Banking System</h3><p>A banking system project from my software development work.</p></article></div>
       </div>
     </section>
 
-    <section class="about-section" id="about" aria-labelledby="about-title"><div class="container section">
-      <div class="section-heading"><h2 id="about-title">About Me</h2></div>
-      <div class="about-grid">
-        <div class="about-copy"><p>I am interested in how evidence from software repositories and developer communities can inform the maintenance of scientific software. My research brings together qualitative analysis, statistical methods, and questions about how software is used in computational research.</p><p>I aim to develop evidence-driven approaches and intelligent tools that help researchers understand maintenance challenges and improve the reliability and sustainability of scientific software systems.</p><a class="inline-link" href="cv.html" data-cv>View academic CV</a></div>
-        <div class="about-sidebar"><div class="education"><h3>Education</h3><p><strong>BRAC University</strong><br>B.Sc. in Computer Science and Engineering</p><p class="muted">2022–2026 · Bangladesh</p></div><div class="honors"><h3>Honors</h3><p><strong>Dean’s List</strong><br>Recognized on three occasions during undergraduate studies.</p></div></div>
-      </div>
-      <div class="skills"><h3>Skills &amp; Methods</h3><dl class="skill-groups"><div><dt>Research methodologies</dt><dd>Repository mining, qualitative analysis, statistical analysis</dd></div><div><dt>Programming</dt><dd>Python, PHP, JavaScript</dd></div><div><dt>AI &amp; machine learning</dt><dd>Machine learning, deep learning, multimodal sensing</dd></div><div><dt>Development tools</dt><dd>Git, Docker, Laravel</dd></div></dl></div>
+    <section class="about-section" id="about" aria-labelledby="about-title"><div class="container section about-grid">
+      <div class="about-copy"><p class="eyebrow">A LITTLE MORE ABOUT ME</p><h2 id="about-title">Curious about software.<br>Driven by evidence.</h2><p>I am an early-career researcher with a B.Sc. in Computer Science and Engineering from BRAC University, Bangladesh.</p><p>Since 2024, I have collaborated with researchers at the University of Saskatchewan, Canada, investigating development practices, maintenance challenges, community support, and issue resolution dynamics in scientific workflow ecosystems.</p><p>My broader goal is to develop evidence-driven approaches and intelligent tools that improve the reliability, maintainability, and sustainability of scientific software systems.</p><a class="inline-link" href="cv.html" data-cv>View my academic CV</a></div>
+      <div class="about-sidebar"><div class="education"><p class="eyebrow">EDUCATION</p><h3>BRAC University</h3><p>B.Sc. in Computer Science and Engineering</p><span class="muted">2022–2026 · Bangladesh</span></div><div class="honors"><p class="eyebrow">HONORS &amp; AWARDS</p><h3>Dean’s List</h3><p>Recognized on multiple occasions during my undergraduate studies.</p></div><div class="skills"><p class="eyebrow">TOOLS &amp; METHODS</p><div class="tags"><span>Python</span><span>Repository mining</span><span>Statistical analysis</span><span>Machine learning</span><span>Git</span><span>Docker</span><span>Laravel</span></div></div></div>
     </div></section>
 
-    <section class="contact-section container" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><p>For research correspondence and collaboration:</p><div class="contact-links" data-profile-links>
-      <a href="mailto:kowsik.roy@g.bracu.ac.bd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
-      <a href="https://scholar.google.com/citations?user=ffpkq6wAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v5c4 3 8 3 12 0v-5M22 9v8"/></svg>Google Scholar</a>
-      <a href="https://github.com/Kowsik-Roy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-3.4a3 3 0 0 0-.8-2.3c3-.3 5.8-1.4 5.8-6.3A5 5 0 0 0 18.7 6a5 5 0 0 0-.1-4S17.5 1.7 15 3.4a13 13 0 0 0-6 0C6.5 1.7 5.4 2 5.4 2a5 5 0 0 0-.1 4A5 5 0 0 0 4 9.4c0 4.9 3 6 5.8 6.3A3 3 0 0 0 9 18v4"/></svg>GitHub</a>
-    </div></section>
+    <section class="contact-section container" id="contact" aria-labelledby="contact-title"><p class="eyebrow">KEEP IN TOUCH</p><h2 id="contact-title">Let’s talk research.</h2><p>My interests connect empirical software engineering,<br class="desktop-break"> scientific software, and intelligent tools.</p><div class="contact-links" data-profile-links hidden></div><a class="button primary" href="cv.html" data-cv data-contact-fallback>View academic CV</a></section>
   </main>
-  <footer class="container site-footer"><p>© <span data-year>2026</span> Kowsik Roy</p><a href="#home">Back to top</a></footer>
+  <footer class="container site-footer"><p>© <span data-year>2026</span> Kowsik Roy</p><p>Built with curiosity. Grounded in evidence.</p><a href="#home">Back to top</a></footer>
   <dialog id="citation-dialog" aria-labelledby="citation-title"><div class="dialog-heading"><h2 id="citation-title">Cite this preprint</h2><button class="dialog-close" aria-label="Close citation">×</button></div><pre id="citation-text" tabindex="0"></pre><div class="dialog-actions"><button class="button primary" id="copy-citation">Copy BibTeX</button><a class="button secondary" id="download-citation" download="citation.bib">Download .bib</a></div><p class="copy-status" role="status" aria-live="polite"></p></dialog>
 </body>
 </html>
