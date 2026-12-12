@@ -55,7 +55,7 @@ Existing public profile links are in `settings.js`; LinkedIn and ORCID remain om
 
 For local preview, run `python3 -m http.server 4173` from this repository and visit http://localhost:4173. Open `cv.html` and choose **Print / Save as PDF** for the public CV. Print styling always uses a light background, including when dark mode is selected on screen.
 
-Push to `main` to publish through the existing GitHub Pages configuration. File query versions in both HTML pages keep CSS and JavaScript caches consistent after design changes. Increment `editorial-1` when publishing a subsequent asset revision. Existing URLs (`/`, `/index.html`, and `/cv.html`) remain valid.
+Push to `main` to publish through the existing GitHub Pages configuration. File query versions in both HTML pages keep CSS and JavaScript caches consistent after design changes. Increment `editorial-2` when publishing a subsequent asset revision. Existing URLs (`/`, `/index.html`, and `/cv.html`) remain valid.
 
 ## Validation of the editorial redesign
 
