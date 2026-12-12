@@ -1,0 +1,55 @@
+/* The CV uses the homepage's typography and themes, with a separate print layout. */
+.cv-toolbar { max-width: 1088px; width: calc(100% - 64px); margin-inline: auto; padding-block: 17px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.cv-actions { display: flex; align-items: center; gap: 20px; font-size: .875rem; }
+.cv-document { max-width: 850px; width: calc(100% - 64px); margin-inline: auto; padding-block: 39px 65px; }
+.cv-header { border-bottom: 2px solid var(--ink); padding-bottom: 22px; margin-bottom: 25px; }
+.cv-header h1 { font-size: 3rem; letter-spacing: -.04em; margin-bottom: 8px; }
+.cv-header > p { font-size: .95rem; }
+.cv-header .cv-location { color: var(--muted); font-size: .875rem; margin-top: 5px; }
+.cv-contact { font-size: .875rem; gap: 0 20px; margin-top: 10px; }
+.cv-document section { margin-top: 29px; }
+.cv-document h2 { font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.cv-document h3 { font-size: 1rem; margin-bottom: 4px; }
+.cv-document ul { padding-left: 20px; margin-top: 7px; }
+.cv-entry + .cv-entry { margin-top: 19px; }
+.cv-entry p + p { margin-top: 6px; }
+.cv-papers { padding-left: 23px; margin: 0; }
+.cv-papers li { padding-left: 3px; }
+.cv-papers li + li { margin-top: 18px; }
+.cv-papers a, .cv-contact a { overflow-wrap: anywhere; }
+.cv-footer { margin-top: 33px; font-size: .8125rem; color: var(--muted); }
+.cv-skills { margin: 0; }
+.cv-skills > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px; margin-block: 6px; }
+.cv-skills dt { color: var(--ink); font-size: .875rem; font-weight: 500; }
+.cv-skills dd { margin: 0; font-size: .875rem; }
+@media (max-width: 600px) {
+  .cv-toolbar, .cv-document { width: calc(100% - 40px); }
+  .cv-toolbar { flex-wrap: wrap; gap: 13px; }
+  .cv-actions { gap: 13px; flex-wrap: wrap; }
+  .cv-actions .button { font-size: .875rem; padding-inline: 12px; }
+  .cv-document { padding-block: 28px 45px; }
+  .cv-header h1 { font-size: 2.65rem; }
+  .cv-skills > div { grid-template-columns: 1fr; gap: 2px; margin-block: 13px; }
+}
+@media print {
+  @page { size: A4; margin: 16mm; }
+  .cv-toolbar { display: none !important; }
+  .cv-document { width: 100%; max-width: none; margin: 0; padding: 0; }
+  .cv-header { padding-bottom: 13px; margin-bottom: 15px; }
+  .cv-header h1 { font-size: 25pt; }
+  .cv-header > p, .cv-header .cv-location { font-size: 10pt; }
+  .cv-document p, .cv-document li { font-size: 10pt; line-height: 1.6; }
+  .cv-contact { gap: 2px 15px; }
+  .cv-contact a { font-size: 9pt; min-height: 0; }
+  .cv-contact svg { display: none; }
+  .cv-document section { margin-top: 18px; }
+  .cv-document h2 { font-size: 11pt; margin-bottom: 10px; padding-bottom: 5px; break-after: avoid; }
+  .cv-document h3 { font-size: 10pt; break-after: avoid; }
+  .cv-entry, .cv-papers li, .cv-skills > div { break-inside: avoid; }
+  .cv-document ul { margin-block: 5px; }
+  .cv-entry + .cv-entry { margin-top: 13px; }
+  .cv-papers li + li { margin-top: 12px; }
+  .cv-skills > div { grid-template-columns: 165px minmax(0, 1fr); }
+  .cv-skills dt, .cv-skills dd, .cv-document .muted { font-size: 9pt; }
+  .cv-footer { display: none; }
+}

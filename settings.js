@@ -7,5 +7,17 @@ window.PORTFOLIO = {
   orcid: '',
   portrait: 'assets/kowsik-roy-photo.jpeg',
   cv: 'cv.html', // Replace with 'assets/kowsik-roy-cv.pdf' when available.
-  siteUrl: '', // Your final public URL, e.g. https://USERNAME.github.io
+  siteUrl: 'https://kowsik-roy.github.io/',
+  // Optional genuine figures, screenshots, and resources. Empty entries stay hidden.
+  // For images, provide image, imageAlt, width, height, and an optional caption.
+  // Resource links use { label: 'Code', url: 'https://...' }.
+  publications: {
+    galaxy: { image: '', imageAlt: '', links: [] },
+    nfcore: { image: '', imageAlt: '', links: [] },
+  },
+  projects: {
+    sleepyeye: { image: '', imageAlt: '', links: [] },
+    mental: { image: '', imageAlt: '', links: [] },
+    banking: { image: '', imageAlt: '', links: [] },
+  },
 };

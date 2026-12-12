@@ -1,107 +1,132 @@
 (() => {
   'use strict';
   const config = window.PORTFOLIO || {};
-  const root = document.documentElement;
-  const themeButton = document.querySelector('.theme-toggle');
-  const menuButton = document.querySelector('.menu-toggle');
+  const {safeUrl, reducedMotion} = window.PortfolioTools;
+  const header = document.querySelector('.site-header');
+  const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#site-nav');
-  let savedTheme;
-  try { savedTheme = localStorage.getItem('kowsik-theme'); } catch { /* Storage is optional. */ }
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-    themeButton?.setAttribute('aria-label', label);
-    themeButton?.setAttribute('title', label);
-  }
-  setTheme(savedTheme === 'dark' ? 'dark' : 'light');
-  themeButton?.addEventListener('click', () => {
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(theme);
-    try { localStorage.setItem('kowsik-theme', theme); } catch { /* Continue without persistence. */ }
-  });
-  function closeMenu() {
-    nav?.removeAttribute('data-open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Open navigation');
-  }
-  menuButton?.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    nav.toggleAttribute('data-open', open);
-  });
-  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
-      closeMenu();
-      menuButton.focus();
-    }
-  });
-  document.addEventListener('click', e => { if (!e.target.closest('.site-header')) closeMenu(); });
-  function safeLink(value) {
-    if (!value) return null;
-    try { const url = new URL(value, location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : null; }
-    catch { return null; }
-  }
-  function safeResource(value) {
-    const webUrl = safeLink(value);
-    if (webUrl) return webUrl;
-    if (value && location.protocol === 'file:' && !/^[a-z][a-z0-9+.-]*:/i.test(value) && !value.startsWith('//')) {
-      try { return new URL(value, location.href).href; } catch { return null; }
-    }
-    return null;
-  }
-  const icons = {
-    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
-    github: '<path d="M9 19c-4 1.3-4-2-6-2m12 5v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.3A4.9 4.9 0 0 0 18.7 6 4.5 4.5 0 0 0 18.6 2S17.5 1.7 15 3.4a13.4 13.4 0 0 0-6 0C6.5 1.7 5.4 2 5.4 2A4.5 4.5 0 0 0 5.3 6 4.9 4.9 0 0 0 4 9.4c0 4.9 3 6 5.8 6.3a3 3 0 0 0-.8 2.3v4"/>',
-    scholar: '<path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v5c4 3 8 3 12 0v-5M22 9v8"/>',
-    linkedin: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/>',
-    orcid: '<circle cx="12" cy="12" r="9"/><path d="M7.5 10v7m0-10v.1M11 7h2a5 5 0 0 1 0 10h-2V7Z"/>',
+  const mobile = window.matchMedia('(max-width: 860px)');
+  const setMenu = open => {
+    const expanded = mobile.matches && open;
+    header.classList.toggle('nav-open', expanded);
+    menu.setAttribute('aria-expanded', String(expanded));
+    menu.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
+    nav.inert = mobile.matches && !expanded;
   };
-  const profiles = [
-    {key:'email', label:'Email', url: config.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email) ? `mailto:${config.email}` : null},
-    {key:'scholar', label:'Google Scholar', url:safeLink(config.scholar)},
-    {key:'github', label:'GitHub', url:safeLink(config.github)},
-    {key:'linkedin', label:'LinkedIn', url:safeLink(config.linkedin)},
-    {key:'orcid', label:'ORCID', url:safeLink(config.orcid)},
-  ].filter(p => p.url);
-  document.querySelectorAll('[data-profile-links]').forEach(container => {
-    profiles.forEach(profile => {
-      const a = document.createElement('a');
-      a.href = profile.url;
-      if (profile.key !== 'email') { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[profile.key]}</svg>`;
-      a.append(document.createTextNode(profile.label));
-      container.append(a);
-    });
-    container.hidden = !profiles.length;
+  header.dataset.navReady = '';
+  menu.hidden = false;
+  setMenu(false);
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    const href = a.getAttribute('href');
+    const target = href?.startsWith('#') && document.querySelector(href);
+    const wasMobile = mobile.matches;
+    setMenu(false);
+    if (wasMobile && target) {
+      target.tabIndex = -1;
+      target.focus({preventScroll: true});
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once: true});
+    }
+  }));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
   });
-  document.querySelector('[data-contact-fallback]')?.toggleAttribute('hidden', profiles.length > 0);
-  const cvUrl = safeResource(config.cv);
-  if (cvUrl) document.querySelectorAll('[data-cv]').forEach(a => { a.href = cvUrl; });
-  if (safeResource(config.portrait)) {
-    const image = new Image();
-    image.alt = 'Portrait of Kowsik Roy';
-    image.addEventListener('load', () => document.querySelector('[data-portrait]')?.replaceChildren(image));
-    image.src = safeResource(config.portrait);
+  document.addEventListener('click', event => { if (!header.contains(event.target)) setMenu(false); });
+  mobile.addEventListener('change', () => setMenu(false));
+
+  // Scroll-spy chooses the last section above the reading line, including
+  // gaps and upward scrolling, without moving focus or modifying the URL.
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const updateActive = () => {
+    const readingLine = header.getBoundingClientRect().height + 100;
+    let active;
+    sections.forEach(section => { if (section.getBoundingClientRect().top <= readingLine) active = section.id; });
+    navLinks.forEach(a => {
+      if (a.getAttribute('href') === `#${active}`) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  let scheduled = false;
+  const scheduleSpy = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { updateActive(); scheduled = false; });
+  };
+  window.addEventListener('scroll', scheduleSpy, {passive: true});
+  window.addEventListener('resize', scheduleSpy, {passive: true});
+  updateActive();
+
+  // No CSS hides content before reveal. Missing JS/observer support leaves it visible.
+  if ('IntersectionObserver' in window && Element.prototype.animate && !reducedMotion.matches) {
+    const counters = {};
+    const animations = new Set();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        if (reducedMotion.matches) return;
+        const kind = entry.target.dataset.reveal;
+        const index = counters[kind] || 0;
+        counters[kind] = index + 1;
+        const transform = kind === 'portrait' ? 'translateX(14px)' : kind === 'experience' ? 'translateX(-12px)' : 'translateY(14px)';
+        const delay = ['research', 'publication'].includes(kind) ? index % 3 * 80 : 0;
+        const animation = entry.target.animate([{opacity: 0, transform}, {opacity: 1, transform: 'none'}], {duration: kind === 'hero' || kind === 'portrait' ? 600 : 500, delay, easing: 'ease-out', fill: 'backwards'});
+        animations.add(animation);
+        animation.onfinish = () => animations.delete(animation);
+      });
+    }, {threshold: 0.08});
+    document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) { animations.forEach(animation => animation.cancel()); animations.clear(); observer.disconnect(); } });
+  }
+
+  // Retain the original image in HTML; an explicit configuration can replace it.
+  const portrait = safeUrl(config.portrait, true);
+  const currentPortrait = document.querySelector('[data-portrait] img');
+  if (portrait && currentPortrait && currentPortrait.src !== portrait) {
+    const replacement = new Image(1024, 1280);
+    replacement.alt = currentPortrait.alt;
+    replacement.addEventListener('load', () => currentPortrait.replaceWith(replacement), {once: true});
+    replacement.src = portrait;
   }
   const schemaNode = document.querySelector('#person-schema');
   if (schemaNode) {
     const schema = JSON.parse(schemaNode.textContent);
-    schema.sameAs = profiles.filter(p => p.key !== 'email').map(p => p.url);
-    if (config.email) schema.email = config.email;
-    const siteUrl = safeLink(config.siteUrl);
-    if (siteUrl) {
-      schema.url = siteUrl;
-      const canonical = document.createElement('link');
-      canonical.rel = 'canonical'; canonical.href = siteUrl;
-      document.head.append(canonical);
-      const ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url'); ogUrl.content = siteUrl;
-      document.head.append(ogUrl);
-    }
+    schema.sameAs = ['github', 'scholar', 'linkedin', 'orcid'].map(key => safeUrl(config[key])).filter(Boolean);
     schemaNode.textContent = JSON.stringify(schema);
   }
+
+  // Optional genuine figures/screenshots and resource links are supplied in settings.js.
+  [['publications', 'publication'], ['projects', 'project']].forEach(([collection, kind]) => {
+    Object.entries(config[collection] || {}).forEach(([key, record]) => {
+      const article = document.querySelector(`[data-${kind}="${key}"]`);
+      if (!article) return;
+      if (safeUrl(record.image, true) && record.imageAlt) {
+        const figure = document.createElement('figure');
+        figure.className = `${kind}-media`;
+        const image = new Image(record.width || 640, record.height || 400);
+        image.src = safeUrl(record.image, true); image.alt = record.imageAlt;
+        image.loading = 'lazy'; image.decoding = 'async';
+        image.addEventListener('error', () => figure.remove(), {once: true});
+        figure.append(image);
+        if (record.caption) { const caption = document.createElement('figcaption'); caption.textContent = record.caption; figure.append(caption); }
+        article.prepend(figure);
+      }
+      const validLinks = (record.links || []).filter(link => link.label && safeUrl(link.url));
+      if (validLinks.length) {
+        const target = article.querySelector('.publication-actions') || article.appendChild(Object.assign(document.createElement('div'), {className: 'publication-actions'}));
+        validLinks.forEach(link => {
+          const a = document.createElement('a'); a.href = safeUrl(link.url); a.textContent = link.label;
+          a.target = '_blank'; a.rel = 'noopener noreferrer'; target.append(a);
+        });
+      }
+    });
+  });
+  // Keep the newest three updates prominent when more news is added to the list.
+  const newsItems = [...document.querySelectorAll('#news-list > li')];
+  const archiveList = document.querySelector('.news-archive .news-list');
+  if (newsItems.length > 3 && archiveList) newsItems.slice(3).reverse().forEach(item => archiveList.prepend(item));
+
   const citations = {
     galaxy: `@misc{alam2026galaxy,
   title = {Understanding Maintenance and Support in a Community-Driven Scientific Workflow Ecosystem: A Cross-Space Study of Galaxy},
@@ -125,43 +150,45 @@
 }`,
   };
   const dialog = document.querySelector('#citation-dialog');
-  const citationText = document.querySelector('#citation-text');
-  const citationDownload = document.querySelector('#download-citation');
-  let downloadUrl;
+  const text = document.querySelector('#citation-text');
+  const status = dialog.querySelector('.copy-status');
+  const copy = document.querySelector('#copy-citation');
+  const download = document.querySelector('#download-citation');
+  let citationVersion = 0;
   document.querySelectorAll('[data-citation]').forEach(button => {
+    if (!dialog.showModal) return;
+    button.hidden = false;
     button.addEventListener('click', () => {
       const key = button.dataset.citation;
-      citationText.textContent = citations[key];
-      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-      downloadUrl = URL.createObjectURL(new Blob([citations[key]], {type:'text/plain;charset=utf-8'}));
-      citationDownload.href = downloadUrl;
-      citationDownload.download = `${key}-kowsik-roy.bib`;
-      dialog.querySelector('.copy-status').textContent = '';
+      if (!citations[key]) return;
+      citationVersion++;
+      text.textContent = citations[key];
+      download.href = `assets/${key}.bib`;
+      download.download = `${key}-kowsik-roy.bib`;
+      status.textContent = '';
+      copy.textContent = 'Copy BibTeX';
       dialog.showModal();
     });
   });
-  dialog?.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-  dialog?.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
-  document.querySelector('#copy-citation')?.addEventListener('click', async () => {
-    const status = dialog.querySelector('.copy-status');
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { citationVersion++; });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  copy.addEventListener('click', async () => {
+    const version = citationVersion;
     try {
-      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(citationText.textContent);
-      status.textContent = 'BibTeX copied to clipboard.';
+      await navigator.clipboard.writeText(text.textContent);
+      if (version !== citationVersion) return;
+      status.textContent = 'BibTeX copied to clipboard.'; copy.textContent = 'Copied';
     } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(citationText); selection.removeAllRanges(); selection.addRange(range);
-      status.textContent = 'Citation selected. Copy it with your keyboard, or download the .bib file.';
+      if (version !== citationVersion) return;
+      const selection = window.getSelection(); const range = document.createRange();
+      range.selectNodeContents(text); selection.removeAllRanges(); selection.addRange(range);
+      status.textContent = 'Citation selected. Press Command+C or Ctrl+C, or download the .bib file.';
+      text.focus();
     }
   });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const link = nav?.querySelector(`a[href="#${entry.target.id}"]`);
-        if (entry.isIntersecting && link) { nav.querySelectorAll('[aria-current]').forEach(a => a.removeAttribute('aria-current')); link.setAttribute('aria-current', 'location'); }
-      });
-    }, {rootMargin:'-15% 0px -65% 0px'});
-    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
-  }
 })();
