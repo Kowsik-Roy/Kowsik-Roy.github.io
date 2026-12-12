@@ -63,7 +63,7 @@ Measured byte counts are stored in [audit-metrics.json](audit-metrics.json). Thi
 | Third-party font CSS | 16,943 bytes | 0 bytes |
 | Portrait resource | 82,375-byte JPEG | 8,888-byte 320px WebP / 26,628-byte 640px WebP |
 
-The modeled initial resource total decreased **42.9%** and is below the requested approximate 500 KB budget. The JPEG fallback is 82,171 bytes after lossless metadata removal. WebP is selected through `picture`/`srcset`; the above-the-fold portrait is not lazy-loaded and retains explicit dimensions. Future optional below-the-fold figures remain lazy-loaded. Local variable WOFF2 fonts are preloaded with `font-display: optional`, avoiding a late font swap when fonts arrive slowly; unsupported/non-Latin glyphs fall back to system fonts.
+The modeled initial resource total decreased **43.0%** and is below the requested approximate 500 KB budget. The JPEG fallback is 82,171 bytes after lossless metadata removal. WebP is selected through `picture`/`srcset`; the above-the-fold portrait is not lazy-loaded and retains explicit dimensions. Future optional below-the-fold figures remain lazy-loaded. Local variable WOFF2 fonts are preloaded with `font-display: optional`, avoiding a late font swap when fonts arrive slowly; unsupported/non-Latin glyphs fall back to system fonts.
 
 The page keeps readable source files and no production build system. CSS/JavaScript minification was not introduced: the measured budget is already comfortably under target, and a new toolchain would add maintenance and deployment complexity. No heavy icon, animation, or frontend framework was added. The tiny pre-paint theme script remains intentionally synchronous to avoid a theme flash; other application scripts are deferred.
 
