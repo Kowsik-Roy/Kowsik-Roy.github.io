@@ -68,7 +68,7 @@ img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 .container, .header-inner { width: min(100% - 64px, 1088px); margin-inline: auto; }
 .section { padding-block: 54px; border-top: 1px solid var(--line); }
-.section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 25px; margin-bottom: 26px; }
+.section-heading { margin-bottom: 26px; }
 .muted { color: var(--muted); font-size: .875rem; }
 .skip-link { position: fixed; top: -100px; left: 16px; padding: 10px 16px; background: var(--ink); color: var(--bg); z-index: 100; }
 .skip-link:focus { top: 10px; }
@@ -147,7 +147,6 @@ summary:hover, .text-button:hover { text-decoration: underline; text-underline-o
 .hero-visual::before { content: ''; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid var(--accent); opacity: .37; border-radius: 8px; }
 .hero-actions { display: flex; align-items: center; gap: 10px 23px; flex-wrap: wrap; margin-top: 25px; }
 .project-jump { color: var(--ink); }
-.hero-actions .profile-links { border-left: 1px solid var(--line); padding-left: 22px; gap: 6px 19px; margin: 0; }
 .profile-links a { font-weight: 500; color: var(--body); }
 .profile-links a:hover { color: var(--accent); }
 .profile-links svg { color: var(--accent); }
@@ -211,7 +210,6 @@ figcaption { margin-top: 9px; font-size: .8125rem; line-height: 1.6; color: var(
 @media (max-width: 1060px) {
   .hero { grid-template-columns: minmax(0,1fr) min(25%,245px); gap: 0 5%; }
   .hero-actions { gap: 12px 19px; }
-  .hero-actions .profile-links { gap: 4px 16px; padding-left: 18px; }
   .project-list { column-gap: 34px; }
   .diagram-flow { flex-direction: column; }
   .diagram-inputs, .diagram-stage { width: 100%; }
@@ -220,7 +218,6 @@ figcaption { margin-top: 9px; font-size: .8125rem; line-height: 1.6; color: var(
 @media (max-width: 945px) {
   .header-inner { gap: 18px; }
   .nav-links { gap: 16px; }
-  .hero-actions .profile-links { width: 100%; border-left: none; padding-left: 0; }
   .hero-visual::before { inset: 8px -8px -8px 8px; }
   .split { gap: 5%; }
   .hero { padding-block: 40px; }
@@ -264,8 +261,6 @@ figcaption { margin-top: 9px; font-size: .8125rem; line-height: 1.6; color: var(
   .hero-role { font-size: 1rem; line-height: 1.45; }
   .hero-copy { grid-column: 1 / -1; margin-top: 23px; }
   .hero-actions { margin-top: 18px; gap: 10px 20px; }
-  .hero-actions .profile-links { gap: 3px 20px; }
-  .hero-actions .profile-links a { font-size: .85rem; }
   h2, .split h2 { font-size: 1.72rem; }
   .section, .contact-section { padding-block: 32px; }
   .section-heading { margin-bottom: 18px; }
@@ -285,11 +280,6 @@ figcaption { margin-top: 9px; font-size: .8125rem; line-height: 1.6; color: var(
   .dialog-heading h2 { font-size: 1.35rem; }
 }
 @media (max-width: 400px) {
-  .section-heading { column-gap: 15px; }
-  .section-heading .outside { font-size: .825rem; }
-  .hero-actions .profile-links { gap: 0 13px; }
-  .hero-actions .profile-links a { font-size: .8rem; gap: 5px; }
-  .hero-actions .profile-links svg { width: 15px; height: 15px; }
   .publication-actions { column-gap: 14px; }
   .hero h1 { font-size: clamp(1.8rem,8.8vw,2.2rem); }
 }

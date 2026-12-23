@@ -46,12 +46,15 @@
   // scroll listener. Resize rebuilds the band to match the sticky header.
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const footer = document.querySelector('.site-footer');
   let spy;
   const readingLine = () => Math.round(header.getBoundingClientRect().height + 80);
   const updateActive = () => {
     const line = readingLine();
     let active;
     sections.forEach(section => { if (section.getBoundingClientRect().top <= line + 1) active = section.id; });
+    // Contact is too short to reach the reading line on most screens.
+    if (footer.getBoundingClientRect().top <= window.innerHeight) active = 'contact';
     navLinks.forEach(a => {
       const selected = a.getAttribute('href') === `#${active}`;
       if (selected && a.getAttribute('aria-current') !== 'location') a.setAttribute('aria-current', 'location');
@@ -67,6 +70,9 @@
     }
     updateActive();
   };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(updateActive).observe(footer);
+  }
   let resizeFrame = false;
   window.addEventListener('resize', () => {
     if (resizeFrame) return;
