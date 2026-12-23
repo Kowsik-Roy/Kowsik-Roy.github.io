@@ -5,5 +5,5 @@
   const systemDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   const theme = preference === 'light' || preference === 'dark' ? preference : systemDark ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131e2e' : '#ffffff');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131e2e' : '#fdfdfb');
 })();

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#172b4d"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="31" fill="white">kr</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34">
+  <rect width="34" height="34" rx="7" fill="#116577"/>
+  <g transform="translate(2 1)" stroke="#fff" stroke-width="2" fill="#116577">
+    <path fill="none" d="M5 7v18M26 7h-3c-8 0-7 18-15 18H5M5 7h3c8 0 7 18 15 18h3"/>
+    <circle cx="5" cy="7" r="3"/><circle cx="5" cy="25" r="3"/>
+    <circle cx="26" cy="7" r="3"/><circle cx="26" cy="25" r="3" fill="#fff"/>
+  </g>
+</svg>

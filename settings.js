@@ -6,7 +6,7 @@ window.PORTFOLIO = {
   linkedin: '',
   orcid: '',
   portrait: 'assets/kowsik-roy-photo.jpeg',
-  cv: 'cv.html', // Replace with 'assets/kowsik-roy-cv.pdf' when available.
+  cv: 'cv.html', // The web CV links to assets/Kowsik-Roy-CV.pdf.
   siteUrl: 'https://kowsik-roy.github.io/',
   // Optional genuine figures, screenshots, and resources. Empty entries stay hidden.
   // For images, provide image, imageAlt, width, height, and an optional caption.
@@ -18,6 +18,7 @@ window.PORTFOLIO = {
   projects: {
     sleepyeye: { image: '', imageAlt: '', links: [] },
     mental: { image: '', imageAlt: '', links: [] },
+    cafe: { image: '', imageAlt: '', links: [] },
     banking: { image: '', imageAlt: '', links: [] },
   },
 };

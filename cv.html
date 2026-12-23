@@ -4,46 +4,94 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kowsik Roy | Academic CV</title>
-  <meta name="description" content="Academic CV of Kowsik Roy: education, research experience, preprints, projects, honors, and technical skills.">
+  <title>Kowsik Roy | Curriculum Vitae</title>
+  <meta name="description" content="Public CV of Kowsik Roy, covering software engineering research, preprints, software projects, technical skills and education.">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=hardening-1">
-  <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Kowsik Roy | Academic CV">
-  <meta property="og:description" content="Education, research experience, preprints, and projects of Kowsik Roy.">
+  <link rel="stylesheet" href="styles.css?v=research-2">
+  <meta name="theme-color" content="#fdfdfb">
+  <meta property="og:title" content="Kowsik Roy | Curriculum Vitae">
+  <meta property="og:description" content="Public CV of Kowsik Roy, covering software engineering research, preprints, software projects, technical skills and education.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://kowsik-roy.github.io/cv.html">
   <meta property="og:image" content="https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://kowsik-roy.github.io/cv.html">
-  <link rel="stylesheet" href="cv.css?v=hardening-1">
-  <script src="theme.js?v=hardening-1"></script>
-  <script src="settings.js?v=hardening-1" defer></script>
-  <script src="shared.js?v=hardening-1" defer></script>
-  <script src="cv.js?v=hardening-1" defer></script>
+  <link rel="stylesheet" href="cv.css?v=research-2">
+  <script src="theme.js?v=research-2"></script>
+  <script src="settings.js?v=research-2" defer></script>
+  <script src="shared.js?v=research-2" defer></script>
+  <script src="cv.js?v=research-2" defer></script>
 </head>
 <body class="cv-page">
   <a class="skip-link" href="#cv-main">Skip to CV</a>
-  <div class="cv-toolbar"><a class="brand" href="index.html">Kowsik Roy</a><div class="cv-actions"><a href="index.html">Portfolio</a><button class="button secondary" id="print-cv" hidden>Print / Save as PDF</button><button class="theme-toggle" aria-label="Switch to dark theme" title="Switch theme" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13A8.8 8.8 0 0 1 11 3.2a9 9 0 1 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></div>
+  <div class="cv-toolbar container">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7v18M26 7h-3c-8 0-7 18-15 18H5M5 7h3c8 0 7 18 15 18h3"/><circle cx="5" cy="7" r="3.2"/><circle cx="5" cy="25" r="3.2"/><circle cx="26" cy="7" r="3.2"/><circle cx="26" cy="25" r="3.2"/></svg>Portfolio</a>
+    <div class="cv-actions">
+      <button class="text-button" id="print-cv" hidden>Print</button>
+      <a href="assets/Kowsik-Roy-CV.pdf" download class="button primary">Download PDF</a>
+      <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch theme" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13A8.8 8.8 0 0 1 11 3.2a9 9 0 1 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+  </div>
   <main class="cv-document" id="cv-main">
-    <header class="cv-header"><h1>Kowsik Roy</h1><p>Early-Career Researcher · Empirical Software Engineering</p><p class="cv-location">Bangladesh</p><div class="cv-contact profile-links" id="cv-contact" data-profile-links data-show-email><a href="mailto:kowsik.roy@g.bracu.ac.bd">kowsik.roy@g.bracu.ac.bd</a><a href="https://github.com/Kowsik-Roy">GitHub</a><a href="https://scholar.google.com/citations?user=ffpkq6wAAAAJ&amp;hl=en">Google Scholar</a></div></header>
-    <section aria-labelledby="cv-profile"><h2 id="cv-profile">Research profile</h2><p>Computer Science and Engineering graduate from BRAC University, Bangladesh. Research interests include empirical software engineering, mining software repositories, scientific software maintenance and evolution, AI-assisted software engineering, and software visualization.</p></section>
-    <section aria-labelledby="cv-education"><h2 id="cv-education">Education</h2><div class="cv-entry"><h3>B.Sc. in Computer Science and Engineering</h3><p>BRAC University, Bangladesh <span class="muted">· 2022–2026</span></p><p><strong>Thesis:</strong> SleepyEye: A Multi-Modal Deep Learning Framework for Non-Contact Sleep Quality Prediction Using Wi-Fi CSI, Smartphone, and Environmental Sensors.</p><p><strong>Supervisor:</strong> Dr. Md. Golam Rabiul Alam.</p></div></section>
-    <section aria-labelledby="cv-experience"><h2 id="cv-experience">Research experience</h2>
-      <div class="cv-entry"><h3>Collaborative Research</h3><p>With researchers at the University of Saskatchewan, Canada <span class="muted">· November 2024–Present</span></p><p>Collaborators: Khairul Alam, Md. Shamimur Rahman, and Dr. Banani Roy.</p><ul><li>Empirical studies of Galaxy and nf-core scientific workflow ecosystems.</li><li>Cross-ecosystem maintenance analysis, research design, and manuscript preparation.</li><li>Qualitative and statistical analysis of development practices, support, and issue resolution.</li></ul></div>
-      <div class="cv-entry"><h3>Undergraduate Thesis Research</h3><p>BRAC University <span class="muted">· 2025–2026</span></p><ul><li>Multimodal sensor data collection and processing for sleep quality prediction.</li><li>Wireless sensing, signal processing, hardware–software integration, and applied deep learning.</li></ul></div>
-      <div class="cv-entry"><h3>Collaborative Research with KUET &amp; USask Researchers</h3><p>Research artifact reusability and community-reported challenges in software engineering.</p></div>
+    <header class="cv-header">
+      <h1>Kowsik Roy</h1>
+      <p>Software engineering researcher &amp; developer</p>
+      <div class="cv-links">
+        <a href="mailto:kowsik.roy@g.bracu.ac.bd">kowsik.roy@g.bracu.ac.bd</a>
+        <a href="https://kowsik-roy.github.io/">kowsik-roy.github.io</a>
+        <a href="https://github.com/Kowsik-Roy">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=ffpkq6wAAAAJ&amp;hl=en">Google Scholar</a>
+      </div>
+    </header>
+    <section aria-labelledby="cv-education">
+      <h2 id="cv-education">Education</h2>
+      <div class="cv-line"><h3>B.Sc. in Computer Science and Engineering</h3><span>2022–2026</span></div>
+      <p>BRAC University, Bangladesh · Dean’s List in Fall 2022, Spring 2026 and Summer 2026</p>
     </section>
-    <section aria-labelledby="cv-publications"><h2 id="cv-publications">Preprints &amp; research manuscripts</h2><ol class="cv-papers">
+    <section aria-labelledby="cv-experience">
+      <h2 id="cv-experience">Research experience</h2>
+      <div class="cv-entry">
+        <div class="cv-line"><h3>Software maintenance and evolution</h3><span>Nov 2024–Present</span></div>
+        <p>In collaboration with Khairul Alam, Md. Shamimur Rahman and Dr. Banani Roy at the University of Saskatchewan.</p>
+        <ul>
+          <li>Cleaned GitHub and forum data in Python for studies of Galaxy (70,200 records) and nf-core (52,066 records). Classified issue reports and analyzed support discussions.</li>
+          <li>Led a study of issue resolution across scientific workflow systems. Combined manual review, logistic regression and survival analysis to examine issue closure and maintainer response times.</li>
+        </ul>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-line"><h3>SleepyEye · Undergraduate thesis, BRAC University</h3><span>2025–2026</span></div>
+        <p>Supervised by Dr. Md. Golam Rabiul Alam</p>
+        <ul>
+          <li>Processed Wi-Fi, smartphone and environmental sensor data from 22 participants. Extracted features and helped evaluate machine learning models for non-contact sleep quality prediction.</li>
+          <li>Built a piezoelectric chest belt and software to compare breathing signals with Wi-Fi estimates.</li>
+        </ul>
+      </div>
+    </section>
+    <section aria-labelledby="cv-publications">
+      <h2 id="cv-publications">Preprints</h2>
+      <ol class="cv-papers">
       <li>Khairul Alam, <strong>Kowsik Roy</strong>, Md. Shamimur Rahman, and Banani Roy. “Understanding Maintenance and Support in a Community-Driven Scientific Workflow Ecosystem: A Cross-Space Study of Galaxy.” <em>Preprint</em>, 2026. <a href="https://arxiv.org/abs/2609.25587">arXiv:2609.25587</a>.</li>
       <li>Khairul Alam, <strong>Kowsik Roy</strong>, Md. Shamimur Rahman, and Banani Roy. “Maintenance and Support in Community-Driven Scientific Pipeline Ecosystems: A Cross-Platform Empirical Study of nf-core.” <em>Preprint</em>, 2026. <a href="https://arxiv.org/abs/2607.10839">arXiv:2607.10839</a>.</li>
-    </ol></section>
-    <section aria-labelledby="cv-projects"><h2 id="cv-projects">Selected projects</h2><div class="cv-entry"><h3>SleepyEye</h3><p>Multimodal deep learning for non-contact sleep quality prediction using Wi-Fi CSI, smartphone, and environmental sensors.</p></div><div class="cv-entry"><h3>Mental Wellbeing</h3><p>A Laravel application for journaling, habit progress, daily mood logs, meditation resources, AI-assisted chat and wellness guidance, and Google Calendar integration. <a href="https://github.com/Kowsik-Roy/Mental-Wellbeing">GitHub repository</a>.</p></div><div class="cv-entry"><h3>Banking System</h3><p>A Laravel application with peer-to-peer transfers, PIN authorization, transaction history, administrative deposits and withdrawals, and support conversations. <a href="https://github.com/Kowsik-Roy/Banking_system">GitHub repository</a>.</p></div></section>
-    <section aria-labelledby="cv-honors"><h2 id="cv-honors">Honors &amp; awards</h2><p><strong>Dean’s List, BRAC University</strong> · Recognized on multiple occasions.</p></section>
-    <section aria-labelledby="cv-skills"><h2 id="cv-skills">Technical skills &amp; methods</h2><dl class="cv-skills"><div><dt>Research methodologies</dt><dd>Repository mining, qualitative analysis, statistical analysis</dd></div><div><dt>Programming</dt><dd>Python, PHP, JavaScript</dd></div><div><dt>AI and machine learning</dt><dd>Machine learning, deep learning, multimodal sensing</dd></div><div><dt>Development tools</dt><dd>Git, Docker, Laravel</dd></div></dl></section>
-    <p class="cv-footer">Public academic CV · December 2026</p>
+    </ol>
+    </section>
+    <section aria-labelledby="cv-projects">
+      <h2 id="cv-projects">Software projects</h2>
+      <div class="cv-portfolio">
+        <div class="cv-work"><h3><a href="https://github.com/Kowsik-Roy/Mental-Wellbeing">Mental Wellbeing<svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></h3> <p>Built a Laravel habit tracker with AI journal feedback, Google sign-in and Calendar reminders. Configured MySQL and Nginx with Docker Compose.</p></div>
+        <div class="cv-work"><h3><a href="https://github.com/Kowsik-Roy/Banking_system">Banking System<svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></h3> <p>Implemented peer-to-peer transfers, PIN authorization, a transaction ledger and administrative deposit and withdrawal workflows in Laravel.</p></div>
+        <div class="cv-work"><h3><a href="https://github.com/Kowsik-Roy/cafe-ordering-8086">Assembly Café<svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></h3> <p>Built a 16-bit ordering system in 8086 assembly with input validation and tip calculations in paisa. The Python test suite covers 631 scripted sessions.</p></div>
+      </div>
+    </section>
+    <section aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Technical skills &amp; methods</h2>
+      <dl class="cv-skills">
+        <div><dt>Development</dt><dd>Python, PHP, SQL, C, Laravel, MySQL, REST APIs, Docker, Git</dd></div>
+        <div><dt>Research</dt><dd>Repository mining, manual annotation, topic modeling, statistical modeling</dd></div>
+        <div><dt>Applied ML</dt><dd>Signal processing, feature extraction, model evaluation, PyTorch, TensorFlow</dd></div>
+      </dl>
+    </section>
   </main>
 </body>
 </html>

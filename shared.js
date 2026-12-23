@@ -70,7 +70,7 @@
       const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = theme;
       try { localStorage.setItem('kowsik-theme', theme); } catch { /* No persistence required. */ }
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131e2e' : '#ffffff');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131e2e' : '#fdfdfb');
       updateThemeLabels();
     });
   });
