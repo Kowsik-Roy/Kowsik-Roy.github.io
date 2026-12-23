@@ -19,12 +19,12 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=research-2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script type="application/ld+json" id="person-schema">{"@context":"https://schema.org","@type":"Person","name":"Kowsik Roy","url":"https://kowsik-roy.github.io/","image":"https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg","sameAs":["https://github.com/Kowsik-Roy","https://scholar.google.com/citations?user=ffpkq6wAAAAJ&hl=en"],"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"knowsAbout":["Empirical Software Engineering","Mining Software Repositories","Scientific Software","Software Maintenance and Evolution","AI for Software Engineering","Software Visualization","Web Development","Applied Machine Learning"]}</script>
   <script src="theme.js?v=research-2"></script>
   <script src="settings.js?v=research-2" defer></script>
   <script src="shared.js?v=research-2" defer></script>
-  <script src="script.js?v=research-2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +32,6 @@
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="Kowsik Roy, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7v18M26 7h-3c-8 0-7 18-15 18H5M5 7h3c8 0 7 18 15 18h3"/><circle cx="5" cy="7" r="3.2"/><circle cx="5" cy="25" r="3.2"/><circle cx="26" cy="7" r="3.2"/><circle cx="26" cy="25" r="3.2"/></svg>Kowsik Roy</a>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation"><div class="nav-links">
-        <a href="#research">Research</a>
         <a href="#publications">Preprints</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
@@ -58,7 +57,7 @@
       </div>
 
       <div class="hero-copy">
-        <p>I study how teams maintain scientific software. With collaborators at the University of Saskatchewan, I analyze bug reports, code changes and support discussions in <a href="#study-galaxy">Galaxy</a> and <a href="#study-nfcore">nf-core</a>.</p>
+        <p>I study how teams maintain scientific software. With collaborators at the University of Saskatchewan, I analyze bug reports, code changes and support discussions in <a href="#galaxy">Galaxy</a> and <a href="#nfcore">nf-core</a>.</p>
         <p>I write Python tools for repository analysis and build web applications with Laravel and MySQL. I earned my B.Sc. in Computer Science and Engineering at BRAC University in Bangladesh.</p>
         <div class="hero-actions">
           <a class="button primary" href="cv.html" data-cv><svg viewBox="0 0 24 24" aria-hidden="true" class="doc"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6m-6 4h4"/></svg>View CV</a>
@@ -71,49 +70,7 @@
         </div>
       </div>
     </section>
-    <section id="research" aria-labelledby="research-title" class="research-band">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="research-title">Selected research</h2>
-          <div class="study-switch" role="group" aria-label="Choose a study" hidden>
-            <button type="button" aria-pressed="true" aria-controls="study-galaxy" data-select="galaxy">Galaxy</button>
-            <button type="button" aria-pressed="false" aria-controls="study-nfcore" data-select="nfcore">nf-core</button>
-          </div>
-        </div>
-        <article class="study" id="study-galaxy" aria-labelledby="heading-galaxy" data-study="galaxy">
-          <div class="study-copy">
-            <h3 id="heading-galaxy">How often do forum discussions link to work on GitHub?</h3>
-            <p>Of the 16,426 explicit links we traced, just 294 connected a forum discussion to a GitHub issue or pull request. Most links connected items within GitHub itself.</p>
-            <a class="jump" href="#galaxy">View the Galaxy preprint <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
-          </div>
-          <figure class="corpus">
-            <figcaption>Galaxy <span>Records analyzed</span></figcaption>
-            <dl>
-              <div class="bar-row"><dt>Issues</dt><dd><span class="track" aria-hidden="true"><svg viewBox="0 0 55000 6" preserveAspectRatio="none"><rect width="11762" height="6"/></svg></span><span>11,762</span></dd></div>
-              <div class="bar-row"><dt>Pull requests</dt><dd><span class="track" aria-hidden="true"><svg viewBox="0 0 55000 6" preserveAspectRatio="none"><rect width="52203" height="6"/></svg></span><span>52,203</span></dd></div>
-              <div class="bar-row"><dt>Forum discussions</dt><dd><span class="track" aria-hidden="true"><svg viewBox="0 0 55000 6" preserveAspectRatio="none"><rect width="6235" height="6"/></svg></span><span>6,235</span></dd></div>
-            </dl>
-          </figure>
-        </article>
-        <article class="study" id="study-nfcore" aria-labelledby="heading-nfcore" data-study="nfcore">
-          <div class="study-copy">
-            <h3 id="heading-nfcore">Which support questions get an accepted answer?</h3>
-            <p>On the Seqera Community Forum, questions with code and diagnostic details were more likely to receive an accepted answer. Cloud and high-performance computing questions were harder to resolve.</p>
-            <a class="jump" href="#nfcore">View the nf-core preprint <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
-          </div>
-          <figure class="corpus">
-            <figcaption>nf-core <span>Records analyzed</span></figcaption>
-            <dl>
-              <div class="bar-row"><dt>Issues</dt><dd><span class="track" aria-hidden="true"><svg viewBox="0 0 55000 6" preserveAspectRatio="none"><rect width="15760" height="6"/></svg></span><span>15,760</span></dd></div>
-              <div class="bar-row"><dt>Pull requests</dt><dd><span class="track" aria-hidden="true"><svg viewBox="0 0 55000 6" preserveAspectRatio="none"><rect width="35411" height="6"/></svg></span><span>35,411</span></dd></div>
-              <div class="bar-row"><dt>Forum discussions</dt><dd><span class="track" aria-hidden="true"><svg viewBox="0 0 55000 6" preserveAspectRatio="none"><rect width="895" height="6"/></svg></span><span>895</span></dd></div>
-            </dl>
-          </figure>
-        </article>
-        <p id="study-status" class="sr-only" role="status"></p>
-      </div>
-    </section>
-    <section class="section container papers" id="publications" aria-labelledby="publications-title">
+    <section class="section container" id="publications" aria-labelledby="publications-title">
       <div class="section-heading">
         <h2 id="publications-title">Preprints</h2>
         <a class="outside" href="https://scholar.google.com/citations?user=ffpkq6wAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a>

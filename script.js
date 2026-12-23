@@ -2,45 +2,6 @@
   'use strict';
   const config = window.PORTFOLIO || {};
   const {safeUrl, reducedMotion} = window.PortfolioTools;
-  // Both study summaries remain readable if scripting is disabled.
-  const switcher = document.querySelector('.study-switch');
-  const studies = [...document.querySelectorAll('[data-study]')];
-  const choices = [...switcher.querySelectorAll('[data-select]')];
-  const announcement = document.querySelector('#study-status');
-  const chooseStudy = (id, animate = false) => {
-    const active = studies.find(study => study.dataset.study === id);
-    if (!active) return;
-    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.select === id)));
-    studies.forEach(study => study.hidden = study !== active);
-    if (!animate) return;
-    announcement.textContent = active.querySelector('h3').textContent;
-    if (active.animate && !reducedMotion.matches) {
-      active.animate([{opacity: .55, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}],
-        {duration: 200, easing: 'ease-out'});
-    }
-  };
-  const syncStudyHash = () => {
-    if (!location.hash.startsWith('#study-')) return;
-    const key = location.hash.slice(7);
-    if (studies.some(study => study.dataset.study === key)) {
-      chooseStudy(key);
-      document.getElementById('research').scrollIntoView({block: 'start'});
-    }
-  };
-  choices.forEach(button => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'false') chooseStudy(button.dataset.select, true);
-  }));
-  chooseStudy('galaxy');
-  syncStudyHash();
-  switcher.hidden = false;
-  window.addEventListener('hashchange', syncStudyHash);
-  document.querySelectorAll('.hero-copy a[href^="#study-"]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (link.hash !== location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      syncStudyHash();
-    });
-  });
   const header = document.querySelector('.site-header');
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#site-nav');
@@ -128,7 +89,7 @@
         const index = counters[kind] || 0;
         counters[kind] = index + 1;
         const transform = kind === 'portrait' ? 'translateX(8px)' : kind === 'experience' ? 'translateX(-8px)' : 'translateY(8px)';
-        const delay = ['research', 'publication'].includes(kind) ? index % 3 * 80 : 0;
+        const delay = kind === 'publication' ? index % 3 * 80 : 0;
         const animation = entry.target.animate([{opacity: .35, transform}, {opacity: 1, transform: 'none'}], {duration: kind === 'hero' || kind === 'portrait' ? 400 : 320, delay, easing: 'ease-out', fill: 'backwards'});
         animations.add(animation);
         animation.onfinish = () => animations.delete(animation);
