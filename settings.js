@@ -16,7 +16,7 @@ window.PORTFOLIO = {
     nfcore: { image: '', imageAlt: '', links: [] },
   },
   projects: {
-    sleepyeye: { image: '', imageAlt: '', links: [] },
+    network: { image: '', imageAlt: '', links: [] },
     mental: { image: '', imageAlt: '', links: [] },
     cafe: { image: '', imageAlt: '', links: [] },
     banking: { image: '', imageAlt: '', links: [] },

@@ -19,10 +19,10 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script type="application/ld+json" id="person-schema">{"@context":"https://schema.org","@type":"Person","name":"Kowsik Roy","url":"https://kowsik-roy.github.io/","image":"https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg","sameAs":["https://github.com/Kowsik-Roy","https://scholar.google.com/citations?user=ffpkq6wAAAAJ&hl=en"],"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"knowsAbout":["Empirical Software Engineering","Mining Software Repositories","Scientific Software","Software Maintenance and Evolution","AI for Software Engineering","Software Visualization","Web Development","Applied Machine Learning"]}</script>
   <script src="theme.js?v=research-2"></script>
-  <script src="settings.js?v=research-2" defer></script>
+  <script src="settings.js?v=5" defer></script>
   <script src="shared.js?v=research-2" defer></script>
   <script src="script.js?v=4" defer></script>
 </head>
@@ -132,12 +132,31 @@
             <div class="details-content"><p>I used integer arithmetic to calculate tips in paisa. The Python test suite covers 631 sessions, including invalid input, maximum-size orders and repeat customers.</p></div>
           </details>
         </article>
-        <article class="project" data-project="sleepyeye" data-reveal="project">
-          <div class="project-heading"><h3>SleepyEye</h3><a class="jump" href="#thesis">Thesis <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a></div>
-          <p class="technologies">Wi-Fi sensing · Signal processing · ML</p>
-          <p>I built a piezoelectric chest belt and wrote software to compare its breathing measurements with estimates from Wi-Fi signals.</p>
-          <details><summary>Research methods</summary>
-            <div class="details-content"><p>We combined Wi-Fi channel state information (CSI), smartphone readings and environmental data from 22 participants. I processed the signals, extracted features and helped evaluate models that predict sleep quality.</p><figure class="system-diagram"><div class="diagram-flow"><div class="diagram-inputs"><span>Wi-Fi CSI</span><span>Smartphone sensors</span><span>Environmental sensors</span></div><span class="diagram-connection" aria-hidden="true"></span><div class="diagram-stage">Multimodal<br>deep learning</div><span class="diagram-connection" aria-hidden="true"></span><div class="diagram-stage">Sleep quality<br>prediction</div></div><figcaption>How the SleepyEye model combines three sources of sensor data.</figcaption></figure></div>
+        <article class="project" data-project="network" data-reveal="project">
+          <div class="project-heading"><h3>Multi-Site Enterprise Network Design</h3><a class="outside" href="https://github.com/Kowsik-Roy/multi-site-enterprise-network" target="_blank" rel="noopener noreferrer" aria-label="Multi-Site Enterprise Network Design on GitHub">GitHub <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></div>
+          <p class="technologies">Cisco Packet Tracer · VLSM · RIPv2 · DHCP · DNS</p>
+          <p>I designed and simulated a wide area network connecting LANs across six sites. I used VLSM to size each subnet, combined static and dynamic routing, and centralized network services.</p>
+          <details><summary>Implementation details</summary>
+            <div class="details-content">
+              <ul>
+                <li>Designed a hierarchical addressing scheme for 12 subnets using variable-length subnet masking (VLSM).</li>
+                <li>Configured static routes and dynamic routing with RIPv2, including route redistribution and alternate paths.</li>
+                <li>Implemented centralized DHCP, DHCP relay, DNS and web services.</li>
+                <li>Documented the network topology, subnet allocations, router configurations and end-to-end connectivity scenarios.</li>
+              </ul>
+              <figure class="network-diagram">
+                <a href="assets/network-topology.png" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/network-topology.png" width="2100" height="1554" loading="lazy" decoding="async" alt="Six LANs connected by five serial links and a shared Ethernet segment between France, Spain and Argentina.">
+                  Open full-size network topology
+                </a>
+              </figure>
+              <figure class="network-diagram">
+                <a href="assets/network-vlsm-tree.png" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/network-vlsm-tree.png" width="2100" height="1554" loading="lazy" decoding="async" alt="VLSM tree dividing the address block into six LANs, one shared /29 subnet and five /30 point-to-point subnets.">
+                  Open full-size VLSM tree
+                </a>
+              </figure>
+            </div>
           </details>
         </article>
       </div>

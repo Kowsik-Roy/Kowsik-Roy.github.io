@@ -179,12 +179,10 @@ summary:hover, .text-button:hover { text-decoration: underline; text-underline-o
 .project details { margin-top: 9px; }
 .project .details-content { font-size: .925rem; }
 figcaption { margin-top: 9px; font-size: .8125rem; line-height: 1.6; color: var(--muted); }
-.system-diagram { padding: 12px; border: 1px solid var(--line); border-radius: 3px; margin-top: 18px; max-width: 760px; }
-.diagram-flow { display: flex; gap: 7px; align-items: center; }
-.diagram-inputs { display: grid; gap: 7px; flex: 1; }
-.diagram-inputs span, .diagram-stage { font-size: .74rem; padding: 6px; border: 1px solid var(--line); border-radius: 3px; text-align: center; }
-.diagram-stage { flex: 1; }
-.diagram-connection { width: 22px; height: 1px; background: var(--muted); flex-shrink: 0; }
+.project .details-content ul { margin: 0; padding-left: 1.25em; }
+.project .details-content li + li { margin-top: 6px; }
+.network-diagram { margin-top: 18px; font-size: .875rem; }
+.network-diagram img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; margin-bottom: 6px; }
 
 .split { display: grid; grid-template-columns: 26% minmax(0,1fr); gap: 6%; align-items: start; }
 .split h2 { font-size: 1.85rem; }
@@ -211,9 +209,6 @@ figcaption { margin-top: 9px; font-size: .8125rem; line-height: 1.6; color: var(
   .hero { grid-template-columns: minmax(0,1fr) min(25%,245px); gap: 0 5%; }
   .hero-actions { gap: 12px 19px; }
   .project-list { column-gap: 34px; }
-  .diagram-flow { flex-direction: column; }
-  .diagram-inputs, .diagram-stage { width: 100%; }
-  .diagram-connection { width: 1px; height: 11px; }
 }
 @media (max-width: 945px) {
   .header-inner { gap: 18px; }
