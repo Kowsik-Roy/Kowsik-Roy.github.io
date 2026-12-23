@@ -1,4 +1,4 @@
-# Kowsik Roy — Academic Portfolio
+# Kowsik Roy's Academic Portfolio
 
 Source repository for my personal academic website, featuring my research, publications, projects, and academic background.
 
