@@ -114,32 +114,30 @@
     replacement.addEventListener('load', () => (currentPortrait.closest('picture') || currentPortrait).replaceWith(replacement), {once: true});
     replacement.src = portrait;
   }
-  // Optional genuine figures/screenshots and resource links are supplied in settings.js.
-  [['publications', 'publication'], ['projects', 'project']].forEach(([collection, kind]) => {
-    const articles = new Map([...document.querySelectorAll(`[data-${kind}]`)].map(article => [article.dataset[kind], article]));
-    Object.entries(config[collection] || {}).forEach(([key, record]) => {
-      const article = articles.get(key);
-      if (!article) return;
-      if (safeUrl(record.image, true) && record.imageAlt) {
-        const figure = document.createElement('figure');
-        figure.className = `${kind}-media`;
-        const image = new Image(record.width || 640, record.height || 400);
-        image.src = safeUrl(record.image, true); image.alt = record.imageAlt;
-        image.loading = 'lazy'; image.decoding = 'async';
-        image.addEventListener('error', () => figure.remove(), {once: true});
-        figure.append(image);
-        if (record.caption) { const caption = document.createElement('figcaption'); caption.textContent = record.caption; figure.append(caption); }
-        article.prepend(figure);
-      }
-      const validLinks = (record.links || []).filter(link => link.label && safeUrl(link.url));
-      if (validLinks.length) {
-        const target = article.querySelector('.publication-actions') || article.appendChild(Object.assign(document.createElement('div'), {className: 'publication-actions'}));
-        validLinks.forEach(link => {
-          const a = document.createElement('a'); a.href = safeUrl(link.url); a.textContent = link.label;
-          a.target = '_blank'; a.rel = 'noopener noreferrer'; target.append(a);
-        });
-      }
-    });
+  // Optional figures and resources for preprints.
+  const publications = new Map([...document.querySelectorAll('[data-publication]')].map(article => [article.dataset.publication, article]));
+  Object.entries(config.publications || {}).forEach(([key, record]) => {
+    const article = publications.get(key);
+    if (!article) return;
+    if (safeUrl(record.image, true) && record.imageAlt) {
+      const figure = document.createElement('figure');
+      figure.className = 'publication-media';
+      const image = new Image(record.width || 640, record.height || 400);
+      image.src = safeUrl(record.image, true); image.alt = record.imageAlt;
+      image.loading = 'lazy'; image.decoding = 'async';
+      image.addEventListener('error', () => figure.remove(), {once: true});
+      figure.append(image);
+      if (record.caption) { const caption = document.createElement('figcaption'); caption.textContent = record.caption; figure.append(caption); }
+      article.prepend(figure);
+    }
+    const validLinks = (record.links || []).filter(link => link.label && safeUrl(link.url));
+    if (validLinks.length) {
+      const target = article.querySelector('.publication-actions');
+      validLinks.forEach(link => {
+        const a = document.createElement('a'); a.href = safeUrl(link.url); a.textContent = link.label;
+        a.target = '_blank'; a.rel = 'noopener noreferrer'; target.append(a);
+      });
+    }
   });
   // Allow the footer date to follow the visitor's year without moving backwards.
   const year = document.querySelector('[data-year]');

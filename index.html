@@ -19,12 +19,12 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script type="application/ld+json" id="person-schema">{"@context":"https://schema.org","@type":"Person","name":"Kowsik Roy","url":"https://kowsik-roy.github.io/","image":"https://kowsik-roy.github.io/assets/kowsik-roy-photo.jpeg","sameAs":["https://github.com/Kowsik-Roy","https://scholar.google.com/citations?user=ffpkq6wAAAAJ&hl=en"],"alumniOf":{"@type":"CollegeOrUniversity","name":"BRAC University"},"knowsAbout":["Empirical Software Engineering","Mining Software Repositories","Scientific Software","Software Maintenance and Evolution","AI for Software Engineering","Software Visualization","Web Development","Applied Machine Learning"]}</script>
   <script src="theme.js?v=research-2"></script>
-  <script src="settings.js?v=5" defer></script>
+  <script src="settings.js?v=6" defer></script>
   <script src="shared.js?v=research-2" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -106,76 +106,61 @@
       </article>
     </section>
     <section id="projects" aria-labelledby="projects-title" class="section container projects-section">
-      <h2 class="section-heading" id="projects-title">Projects</h2>
+      <h2 class="section-heading" id="projects-title">Selected Projects</h2>
       <div class="project-list">
-        <article class="project" data-project="mental" data-reveal="project">
+        <article class="project" data-reveal="project">
           <div class="project-heading"><h3>Mental Wellbeing</h3><a class="outside" href="https://github.com/Kowsik-Roy/Mental-Wellbeing" target="_blank" rel="noopener noreferrer" aria-label="Mental Wellbeing on GitHub">GitHub <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></div>
-          <p class="technologies">Laravel · MySQL · Docker</p>
-          <p>I built a journal and habit tracker that lets users review weekly mood patterns and schedule Google Calendar reminders.</p>
-          <details><summary>Implementation details</summary>
-            <div class="details-content"><p>I added Google sign-in, AI feedback on journal entries and a chat feature. I configured Laravel and MySQL with Docker Compose and fixed migration and cache errors during startup.</p></div>
-          </details>
+          <p class="technologies">Laravel · MySQL · REST APIs · Docker</p>
+          <p>Developed a mental wellbeing application integrating mood tracking, journaling, AI-assisted feedback, Google authentication, and calendar-based reminders.</p>
         </article>
-        <article class="project" data-project="banking" data-reveal="project">
+        <article class="project" data-reveal="project">
           <div class="project-heading"><h3>Banking System</h3><a class="outside" href="https://github.com/Kowsik-Roy/Banking_system" target="_blank" rel="noopener noreferrer" aria-label="Banking System on GitHub">GitHub <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></div>
           <p class="technologies">PHP · Laravel · SQL</p>
-          <p>I implemented peer-to-peer transfers and a transaction ledger with separate views for customers and administrators.</p>
-          <details><summary>Implementation details</summary>
-            <div class="details-content"><p>Customers authorize transfers with a PIN and can review their transaction history. I added checks for transfer requests and built tools for administrators to manage deposits and withdrawals.</p></div>
-          </details>
+          <p>Developed a banking application featuring account management, peer-to-peer fund transfers, PIN-based transaction authorization, and administrative transaction management.</p>
         </article>
-        <article class="project" data-project="cafe" data-reveal="project">
-          <div class="project-heading"><h3>Assembly Café</h3><a class="outside" href="https://github.com/Kowsik-Roy/cafe-ordering-8086" target="_blank" rel="noopener noreferrer" aria-label="Assembly Café on GitHub">GitHub <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></div>
-          <p class="technologies">Intel 8086 · DOS · Python tests</p>
-          <p>I wrote a 16-bit café ordering program that tracks quantities, calculates tips and prints a bill in taka and paisa.</p>
-          <details><summary>Implementation details</summary>
-            <div class="details-content"><p>I used integer arithmetic to calculate tips in paisa. The Python test suite covers 631 sessions, including invalid input, maximum-size orders and repeat customers.</p></div>
-          </details>
-        </article>
-        <article class="project" data-project="network" data-reveal="project">
+        <article class="project" data-reveal="project">
           <div class="project-heading"><h3>Multi-Site Enterprise Network Design</h3><a class="outside" href="https://github.com/Kowsik-Roy/multi-site-enterprise-network" target="_blank" rel="noopener noreferrer" aria-label="Multi-Site Enterprise Network Design on GitHub">GitHub <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></div>
           <p class="technologies">Cisco Packet Tracer · VLSM · RIPv2 · DHCP · DNS</p>
-          <p>I designed and simulated a wide area network connecting LANs across six sites. I used VLSM to size each subnet, combined static and dynamic routing, and centralized network services.</p>
-          <details><summary>Implementation details</summary>
-            <div class="details-content">
-              <ul>
-                <li>Designed a hierarchical addressing scheme for 12 subnets using variable-length subnet masking (VLSM).</li>
-                <li>Configured static routes and dynamic routing with RIPv2, including route redistribution and alternate paths.</li>
-                <li>Implemented centralized DHCP, DHCP relay, DNS and web services.</li>
-                <li>Documented the network topology, subnet allocations, router configurations and end-to-end connectivity scenarios.</li>
-              </ul>
-              <figure class="network-diagram">
-                <a href="assets/network-topology.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/network-topology.png" width="2100" height="1554" loading="lazy" decoding="async" alt="Six LANs connected by five serial links and a shared Ethernet segment between France, Spain and Argentina.">
-                  Open full-size network topology
-                </a>
-              </figure>
-              <figure class="network-diagram">
-                <a href="assets/network-vlsm-tree.png" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/network-vlsm-tree.png" width="2100" height="1554" loading="lazy" decoding="async" alt="VLSM tree dividing the address block into six LANs, one shared /29 subnet and five /30 point-to-point subnets.">
-                  Open full-size VLSM tree
-                </a>
-              </figure>
-            </div>
-          </details>
+          <p>Designed and simulated a six-site enterprise WAN incorporating subnet optimization, hybrid routing, centralized network services, and alternate routing paths.</p>
+        </article>
+        <article class="project" data-reveal="project">
+          <div class="project-heading"><h3>Assembly Café</h3><a class="outside" href="https://github.com/Kowsik-Roy/cafe-ordering-8086" target="_blank" rel="noopener noreferrer" aria-label="Assembly Café on GitHub">GitHub <svg viewBox="0 0 20 20" aria-hidden="true" class="arrow"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></div>
+          <p class="technologies">Intel 8086 · Assembly · DOS</p>
+          <p>Implemented a 16-bit café ordering and billing system with input validation, quantity management, integer-based monetary calculations, and automated testing.</p>
         </article>
       </div>
     </section>
     <section class="section container split" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Research experience</h2>
+      <h2 id="experience-title">Research Experience</h2>
       <div class="history">
         <article class="entry" data-reveal="experience">
-          <div class="entry-heading"><h3>Scientific software maintenance</h3><span>Since November 2024</span></div>
-          <p>My collaborators at the University of Saskatchewan include Khairul Alam, Md. Shamimur Rahman and Dr. Banani Roy. For our studies of Galaxy and nf-core, I wrote Python scripts to collect and clean repository data, classified reports by hand and helped analyze and write up the results.</p>
-          <p>I also designed and led a study of maintainer response times and issue closure across scientific workflow systems. I combined manual review with logistic regression and survival analysis, then prepared the figures and manuscript.</p>
+          <header class="entry-heading">
+            <h3>Software Maintenance and Evolution</h3>
+            <p class="affiliation">Research Collaboration · University of Saskatchewan</p>
+            <span class="entry-date">November 2024–Present</span>
+          </header>
+          <ul>
+            <li>Conducted empirical studies of scientific workflow ecosystems using repository mining, topic modeling, manual classification, and statistical analysis.</li>
+            <li>Designed and led a cross-ecosystem study of fault attribution, maintainer responsiveness, and issue resolution using logistic regression and survival analysis.</li>
+          </ul>
+          <p class="entry-credit">Collaborators: Khairul Alam, Md. Shamimur Rahman, and Dr. Banani Roy</p>
         </article>
         <article class="entry" id="thesis" data-reveal="experience">
-          <div class="entry-heading"><h3>Undergraduate thesis, BRAC University</h3><span>2025–2026</span></div>
-          <p>In SleepyEye, we investigated whether we could estimate sleep quality without asking people to wear a device. Dr. Md. Golam Rabiul Alam supervised my thesis.</p>
+          <header class="entry-heading">
+            <h3>Undergraduate Thesis — SleepyEye</h3>
+            <p class="affiliation">BRAC University</p>
+            <span class="entry-date">2025–2026</span>
+          </header>
+          <p>Investigated non-contact sleep quality prediction using multimodal deep learning, Wi-Fi CSI, smartphone, and environmental sensor data. Developed a custom piezoelectric respiratory monitoring device for breathing signal validation.</p>
+          <p class="entry-credit">Supervisor: Dr. Md. Golam Rabiul Alam</p>
         </article>
         <article class="entry" data-reveal="experience">
-          <h3>Reusing software research artifacts</h3>
-          <p>I collected GitHub reports describing problems people encountered when reusing code and data from published studies. I worked with researchers at Khulna University of Engineering &amp; Technology and the University of Saskatchewan.</p>
+          <header class="entry-heading">
+            <h3>Software Research Artifact Reusability</h3>
+            <p class="affiliation">Research Collaboration · Khulna University of Engineering &amp; Technology (KUET) and University of Saskatchewan</p>
+          </header>
+          <p>Collected and curated GitHub issue data to investigate challenges in the reusability and reproducibility of research software, datasets, and replication artifacts.</p>
+          <p class="entry-credit">Collaborator: Md. Abdul Awal, Assistant Professor, Department of Computer Science and Engineering, KUET</p>
         </article>
       </div>
     </section>
